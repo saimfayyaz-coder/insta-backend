@@ -12,7 +12,7 @@ import {
   registerDeviceToken,
   forgotPassword,
   resetPassword,
-} from "../controllers/auth.controller.js";
+} from "../modules/auth/auth.controller.js";
 
 import { protect } from "../middlewares/auth.middleware.js";
 

@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import ApiResponse from "../utils/ApiResponse.js";
 import { ErrorCodes } from "../utils/ErrorCodes.js";
-import { isE2eDatabase } from "../services/e2e.service.js";
+import { isE2eDatabase } from "../modules/e2e/e2e.service.js";
 
 const E2E_TOKEN_HEADER = "x-e2e-token";
 

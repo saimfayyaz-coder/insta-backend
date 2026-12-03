@@ -1,12 +1,12 @@
 import express from "express";
 import { protect } from "../middlewares/auth.middleware.js";
-import { createPost, getFeed, getPost, deletePost } from "../controllers/post.controller.js";
-import { likePost, unlikePost, getPostLikers } from "../controllers/like.controller.js";
+import { createPost, getFeed, getPost, deletePost } from "../modules/posts/post.controller.js";
+import { likePost, unlikePost, getPostLikers } from "../modules/likes/like.controller.js";
 import {
   getPostComments,
   createComment,
   deleteComment,
-} from "../controllers/comment.controller.js";
+} from "../modules/comments/comment.controller.js";
 
 const router = express.Router();
 

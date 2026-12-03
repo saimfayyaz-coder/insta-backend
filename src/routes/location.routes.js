@@ -7,7 +7,7 @@ import {
   getMySavedLocations,
   deleteSavedLocation,
   getUserSavedLocations,
-} from "../controllers/location.controller.js";
+} from "../modules/locations/location.controller.js";
 import { protect } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();

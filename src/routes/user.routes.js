@@ -11,14 +11,14 @@ import {
   editLink,
   deleteLink,
   searchUsers,
-} from "../controllers/user.controller.js";
-import { getUserPosts } from "../controllers/post.controller.js";
+} from "../modules/users/user.controller.js";
+import { getUserPosts } from "../modules/posts/post.controller.js";
 import {
   followUser,
   unfollowUser,
   getFollowers,
   getFollowing,
-} from "../controllers/follow.controller.js";
+} from "../modules/follows/follow.controller.js";
 
 const router = express.Router();
 

@@ -11,7 +11,7 @@ import {
   E2E_CONFIG,
   createSeedPost,
   resetUserContent,
-} from "../src/services/e2e.service.js";
+} from "../src/modules/e2e/e2e.service.js";
 
 // Fixed account for logging in by hand during local testing.
 // Automated tests don't use it: they create their own users through the test API (/api/test).

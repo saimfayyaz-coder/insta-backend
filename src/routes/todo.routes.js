@@ -1,5 +1,5 @@
 import express from "express";
-import { getTodos, saveTodo, deleteTodo } from "../controllers/todo.controller.js";
+import { getTodos, saveTodo, deleteTodo } from "../modules/todos/todo.controller.js";
 import { protect } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();

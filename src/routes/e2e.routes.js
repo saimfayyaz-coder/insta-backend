@@ -4,7 +4,7 @@ import {
   createTestUser,
   deleteTestRun,
   deleteStaleTestRuns,
-} from "../controllers/e2e.controller.js";
+} from "../modules/e2e/e2e.controller.js";
 
 // Test-data API for E2E runs. Mounted only when E2E_TEST_API_ENABLED=true (see app.js).
 const router = express.Router();

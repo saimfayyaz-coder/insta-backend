@@ -5,7 +5,7 @@ import {
   markNotificationAsRead,
   markAllNotificationsAsRead,
   sendTestNotificationController,
-} from "../controllers/notification.controller.js";
+} from "../modules/notifications/notification.controller.js";
 import { protect } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
