@@ -1,0 +1,839 @@
+exports[`add comment > a retry with the same clientRequestId returns the first comment 1`] = `
+[
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Comment added",
+      "data": {
+        "comment": {
+          "id": "<id:1>",
+          "postId": "<post>",
+          "author": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "avatarUrl": null
+          },
+          "text": "once",
+          "canDelete": true,
+          "createdAt": "<date>"
+        },
+        "commentCount": 1
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comment already added",
+      "data": {
+        "comment": {
+          "id": "<id:1>",
+          "postId": "<post>",
+          "author": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "avatarUrl": null
+          },
+          "text": "once",
+          "canDelete": true,
+          "createdAt": "<date>"
+        },
+        "commentCount": 1
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`add comment > a retry with the same clientRequestId returns the first comment 2`] = `
+{
+  "commentCount": 1,
+  "comments": [
+    {
+      "author": "<user:bob>",
+      "text": "once",
+      "mentions": [],
+      "clientRequestId": "req-1"
+    }
+  ],
+  "notifications": [
+    {
+      "recipient": "<user:alice>",
+      "sender": "<user:bob>",
+      "type": "post_comment",
+      "title": "New comment",
+      "body": "bob commented: \\"once\\"",
+      "data": {
+        "type": "post_comment",
+        "postId": "<post>",
+        "commentId": "<id:1>"
+      }
+    }
+  ],
+  "pushes": [
+    {
+      "token": "alice-device",
+      "notification": {
+        "title": "New comment",
+        "body": "bob commented: \\"once\\""
+      },
+      "data": {
+        "type": "post_comment",
+        "postId": "<post>",
+        "commentId": "<id:1>"
+      }
+    }
+  ]
+}
+`;
+
+exports[`add comment > adds a comment, counts it and notifies the post owner 1`] = `
+{
+  "status": 201,
+  "body": {
+    "success": true,
+    "message": "Comment added",
+    "data": {
+      "comment": {
+        "id": "<id:1>",
+        "postId": "<post>",
+        "author": {
+          "id": "<user:bob>",
+          "username": "bob",
+          "avatarUrl": null
+        },
+        "text": "Great shot @Alice @carol",
+        "canDelete": true,
+        "createdAt": "<date>"
+      },
+      "commentCount": 1
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`add comment > adds a comment, counts it and notifies the post owner 2`] = `
+{
+  "commentCount": 1,
+  "comments": [
+    {
+      "author": "<user:bob>",
+      "text": "Great shot @Alice @carol",
+      "mentions": [
+        "alice",
+        "carol"
+      ],
+      "clientRequestId": null
+    }
+  ],
+  "notifications": [
+    {
+      "recipient": "<user:alice>",
+      "sender": "<user:bob>",
+      "type": "post_comment",
+      "title": "New comment",
+      "body": "bob commented: \\"Great shot @Alice @carol\\"",
+      "data": {
+        "type": "post_comment",
+        "postId": "<post>",
+        "commentId": "<id:1>"
+      }
+    }
+  ],
+  "pushes": [
+    {
+      "token": "alice-device",
+      "notification": {
+        "title": "New comment",
+        "body": "bob commented: \\"Great shot @Alice @carol\\""
+      },
+      "data": {
+        "type": "post_comment",
+        "postId": "<post>",
+        "commentId": "<id:1>"
+      }
+    }
+  ]
+}
+`;
+
+exports[`add comment > commenting on your own post sends no notification 1`] = `
+{
+  "status": 201,
+  "body": {
+    "success": true,
+    "message": "Comment added",
+    "data": {
+      "comment": {
+        "id": "<id:1>",
+        "postId": "<post>",
+        "author": {
+          "id": "<user:alice>",
+          "username": "alice",
+          "avatarUrl": null
+        },
+        "text": "my own",
+        "canDelete": true,
+        "createdAt": "<date>"
+      },
+      "commentCount": 1
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`add comment > commenting on your own post sends no notification 2`] = `
+{
+  "commentCount": 1,
+  "comments": [
+    {
+      "author": "<user:alice>",
+      "text": "my own",
+      "mentions": [],
+      "clientRequestId": null
+    }
+  ],
+  "notifications": [],
+  "pushes": []
+}
+`;
+
+exports[`add comment > every validation rule 1`] = `
+{
+  "noBody": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Comment text is required",
+      "data": null,
+      "errors": null,
+      "code": "COMMENT_REQUIRED"
+    }
+  },
+  "noText": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Comment text is required",
+      "data": null,
+      "errors": null,
+      "code": "COMMENT_REQUIRED"
+    }
+  },
+  "textNotString": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Comment text is required",
+      "data": null,
+      "errors": null,
+      "code": "COMMENT_REQUIRED"
+    }
+  },
+  "blank": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Comment text is required",
+      "data": null,
+      "errors": null,
+      "code": "COMMENT_REQUIRED"
+    }
+  },
+  "invisibleOnly": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Comment text is required",
+      "data": null,
+      "errors": null,
+      "code": "COMMENT_REQUIRED"
+    }
+  },
+  "tooLong": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Comment is too long",
+      "data": null,
+      "errors": null,
+      "code": "COMMENT_TOO_LONG"
+    }
+  },
+  "tooManyMentions": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Too many mentions",
+      "data": null,
+      "errors": null,
+      "code": "TOO_MANY_MENTIONS"
+    }
+  }
+}
+`;
+
+exports[`add comment > long comments are shortened in the notification 1`] = `
+{
+  "commentCount": 1,
+  "comments": [
+    {
+      "author": "<user:bob>",
+      "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word end",
+      "mentions": [],
+      "clientRequestId": null
+    }
+  ],
+  "notifications": [
+    {
+      "recipient": "<user:alice>",
+      "sender": "<user:bob>",
+      "type": "post_comment",
+      "title": "New comment",
+      "body": "bob commented: \\"word word word word word word word word word word word word word word word word…\\"",
+      "data": {
+        "type": "post_comment",
+        "postId": "<post>",
+        "commentId": "<id:1>"
+      }
+    }
+  ],
+  "pushes": [
+    {
+      "token": "alice-device",
+      "notification": {
+        "title": "New comment",
+        "body": "bob commented: \\"word word word word word word word word word word word word word word word word…\\""
+      },
+      "data": {
+        "type": "post_comment",
+        "postId": "<post>",
+        "commentId": "<id:1>"
+      }
+    }
+  ]
+}
+`;
+
+exports[`add comment > more than 20 comments a minute is rate limited 1`] = `
+{
+  "status": 429,
+  "body": {
+    "success": false,
+    "message": "Too many comments, try again later",
+    "data": null,
+    "errors": null,
+    "code": "RATE_LIMITED"
+  }
+}
+`;
+
+exports[`add comment > turned-off comments are 403; missing or orphaned posts are 404 1`] = `
+[
+  {
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "Comments are disabled for this post",
+      "data": null,
+      "errors": null,
+      "code": "COMMENTS_DISABLED"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`delete comment > bad comment id, missing post and a drifted count 1`] = `
+[
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Comment not found",
+      "data": null,
+      "errors": null,
+      "code": "COMMENT_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comment deleted",
+      "data": {
+        "commentId": "<comment:bob>",
+        "postId": "<post>",
+        "commentCount": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`delete comment > someone else may not; deleting twice reports the current count 1`] = `
+[
+  {
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "You cannot delete this comment",
+      "data": null,
+      "errors": null,
+      "code": "FORBIDDEN"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comment deleted",
+      "data": {
+        "commentId": "<comment:bob>",
+        "postId": "<post>",
+        "commentCount": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comment deleted",
+      "data": {
+        "commentId": "<comment:bob>",
+        "postId": "<post>",
+        "commentCount": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`delete comment > the commenter deletes it; the count drops and the notification goes 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Comment deleted",
+    "data": {
+      "commentId": "<comment:bob>",
+      "postId": "<post>",
+      "commentCount": 0
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`delete comment > the commenter deletes it; the count drops and the notification goes 2`] = `
+{
+  "commentCount": 0,
+  "comments": [],
+  "notifications": [],
+  "pushes": [
+    {
+      "token": "alice-device",
+      "notification": {
+        "title": "New comment",
+        "body": "bob commented: \\"from bob\\""
+      },
+      "data": {
+        "type": "post_comment",
+        "postId": "<post>",
+        "commentId": "<comment:bob>"
+      }
+    }
+  ]
+}
+`;
+
+exports[`delete comment > the post owner may delete anyone's comment 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Comment deleted",
+    "data": {
+      "commentId": "<comment:bob>",
+      "postId": "<post>",
+      "commentCount": 0
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`list comments > comments from deleted accounts are skipped 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Comments fetched",
+    "data": {
+      "comments": [
+        {
+          "id": "<comment:alice>",
+          "postId": "<post>",
+          "author": {
+            "id": "<user:alice>",
+            "username": "alice",
+            "avatarUrl": null
+          },
+          "text": "author reply",
+          "canDelete": false,
+          "createdAt": "<date>"
+        },
+        {
+          "id": "<comment:bob>",
+          "postId": "<post>",
+          "author": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "avatarUrl": null
+          },
+          "text": "first from bob",
+          "canDelete": true,
+          "createdAt": "<date>"
+        }
+      ],
+      "nextCursor": null,
+      "commentCount": 3,
+      "commentsDisabled": false
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`list comments > comments turned off: hidden from others, shown to the author 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comments are turned off",
+      "data": {
+        "comments": [],
+        "nextCursor": null,
+        "commentCount": 3,
+        "commentsDisabled": true
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comments fetched",
+      "data": {
+        "comments": [
+          {
+            "id": "<comment:alice>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:alice>",
+              "username": "alice",
+              "avatarUrl": null
+            },
+            "text": "author reply",
+            "canDelete": true,
+            "createdAt": "<date>"
+          },
+          {
+            "id": "<comment:carol>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:carol>",
+              "username": "carol",
+              "avatarUrl": null
+            },
+            "text": "then carol",
+            "canDelete": true,
+            "createdAt": "<date>"
+          },
+          {
+            "id": "<comment:bob>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "text": "first from bob",
+            "canDelete": true,
+            "createdAt": "<date>"
+          }
+        ],
+        "nextCursor": null,
+        "commentCount": 3,
+        "commentsDisabled": true
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`list comments > newest first with canDelete for commenter and post owner 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comments fetched",
+      "data": {
+        "comments": [
+          {
+            "id": "<comment:alice>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:alice>",
+              "username": "alice",
+              "avatarUrl": null
+            },
+            "text": "author reply",
+            "canDelete": false,
+            "createdAt": "<date>"
+          },
+          {
+            "id": "<comment:carol>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:carol>",
+              "username": "carol",
+              "avatarUrl": null
+            },
+            "text": "then carol",
+            "canDelete": false,
+            "createdAt": "<date>"
+          },
+          {
+            "id": "<comment:bob>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "text": "first from bob",
+            "canDelete": true,
+            "createdAt": "<date>"
+          }
+        ],
+        "nextCursor": null,
+        "commentCount": 3,
+        "commentsDisabled": false
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comments fetched",
+      "data": {
+        "comments": [
+          {
+            "id": "<comment:alice>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:alice>",
+              "username": "alice",
+              "avatarUrl": null
+            },
+            "text": "author reply",
+            "canDelete": true,
+            "createdAt": "<date>"
+          },
+          {
+            "id": "<comment:carol>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:carol>",
+              "username": "carol",
+              "avatarUrl": null
+            },
+            "text": "then carol",
+            "canDelete": true,
+            "createdAt": "<date>"
+          },
+          {
+            "id": "<comment:bob>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "text": "first from bob",
+            "canDelete": true,
+            "createdAt": "<date>"
+          }
+        ],
+        "nextCursor": null,
+        "commentCount": 3,
+        "commentsDisabled": false
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`list comments > pages with limit and cursor; bad cursor is 400; missing post is 404 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comments fetched",
+      "data": {
+        "comments": [
+          {
+            "id": "<comment:alice>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:alice>",
+              "username": "alice",
+              "avatarUrl": null
+            },
+            "text": "author reply",
+            "canDelete": false,
+            "createdAt": "<date>"
+          },
+          {
+            "id": "<comment:carol>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:carol>",
+              "username": "carol",
+              "avatarUrl": null
+            },
+            "text": "then carol",
+            "canDelete": false,
+            "createdAt": "<date>"
+          }
+        ],
+        "nextCursor": "<cursor>",
+        "commentCount": 3,
+        "commentsDisabled": false
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Comments fetched",
+      "data": {
+        "comments": [
+          {
+            "id": "<comment:bob>",
+            "postId": "<post>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "text": "first from bob",
+            "canDelete": true,
+            "createdAt": "<date>"
+          }
+        ],
+        "nextCursor": null,
+        "commentCount": 3,
+        "commentsDisabled": false
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid cursor",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  }
+]
+`;

@@ -1,0 +1,376 @@
+exports[`follow and unfollow > drifted counts never go below zero 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Unfollowed",
+      "data": {
+        "userId": "<user:bob>",
+        "isFollowing": false,
+        "followersCount": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "users": [
+      {
+        "username": "alice",
+        "followersCount": 0,
+        "followingCount": 0
+      },
+      {
+        "username": "bob",
+        "followersCount": 0,
+        "followingCount": 0
+      },
+      {
+        "username": "carol",
+        "followersCount": 0,
+        "followingCount": 0
+      }
+    ],
+    "follows": []
+  }
+]
+`;
+
+exports[`follow and unfollow > follow, follow again, unfollow, unfollow again 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Followed",
+      "data": {
+        "userId": "<user:bob>",
+        "isFollowing": true,
+        "followersCount": 1
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "users": [
+      {
+        "username": "alice",
+        "followersCount": 0,
+        "followingCount": 1
+      },
+      {
+        "username": "bob",
+        "followersCount": 1,
+        "followingCount": 0
+      },
+      {
+        "username": "carol",
+        "followersCount": 0,
+        "followingCount": 0
+      }
+    ],
+    "follows": [
+      "<user:alice> -> <user:bob>"
+    ]
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Already following",
+      "data": {
+        "userId": "<user:bob>",
+        "isFollowing": true,
+        "followersCount": 1
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Unfollowed",
+      "data": {
+        "userId": "<user:bob>",
+        "isFollowing": false,
+        "followersCount": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "users": [
+      {
+        "username": "alice",
+        "followersCount": 0,
+        "followingCount": 0
+      },
+      {
+        "username": "bob",
+        "followersCount": 0,
+        "followingCount": 0
+      },
+      {
+        "username": "carol",
+        "followersCount": 0,
+        "followingCount": 0
+      }
+    ],
+    "follows": []
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Not following",
+      "data": {
+        "userId": "<user:bob>",
+        "isFollowing": false,
+        "followersCount": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`follow and unfollow > yourself is 400; bad id and missing user are 404 1`] = `
+[
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "You can't follow yourself",
+      "data": null,
+      "errors": null,
+      "code": "CANNOT_FOLLOW_SELF"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`followers and following lists > followers and following, newest first, with the viewer's follow state 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:dave>",
+            "username": "dave",
+            "name": "dave name",
+            "avatarUrl": "https://cdn.test/dave.webp",
+            "isFollowing": false
+          },
+          {
+            "id": "<user:carol>",
+            "username": "carol",
+            "name": "carol name",
+            "avatarUrl": null,
+            "isFollowing": true
+          },
+          {
+            "id": "<user:alice>",
+            "username": "alice",
+            "name": "alice name",
+            "avatarUrl": null,
+            "isFollowing": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:dave>",
+            "username": "dave",
+            "name": "dave name",
+            "avatarUrl": "https://cdn.test/dave.webp",
+            "isFollowing": false
+          },
+          {
+            "id": "<user:carol>",
+            "username": "carol",
+            "name": "carol name",
+            "avatarUrl": null,
+            "isFollowing": true
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`followers and following lists > pages, skips deleted accounts, and rejects bad input 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:dave>",
+            "username": "dave",
+            "name": "dave name",
+            "avatarUrl": "https://cdn.test/dave.webp",
+            "isFollowing": false
+          },
+          {
+            "id": "<user:carol>",
+            "username": "carol",
+            "name": "carol name",
+            "avatarUrl": null,
+            "isFollowing": true
+          }
+        ],
+        "nextCursor": "<cursor>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:alice>",
+            "username": "alice",
+            "name": "alice name",
+            "avatarUrl": null,
+            "isFollowing": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid cursor",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:dave>",
+            "username": "dave",
+            "name": "dave name",
+            "avatarUrl": "https://cdn.test/dave.webp",
+            "isFollowing": false
+          },
+          {
+            "id": "<user:alice>",
+            "username": "alice",
+            "name": "alice name",
+            "avatarUrl": null,
+            "isFollowing": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;

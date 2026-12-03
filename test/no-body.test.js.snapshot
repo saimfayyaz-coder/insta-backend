@@ -1,0 +1,94 @@
+exports[`routes called with no body 1`] = `
+{
+  "POST /api/auth/signup": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/auth/verify-otp": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/auth/resend-otp": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/auth/forgot-password": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/auth/reset-password": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/auth/login": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/auth/refresh-token": {
+    "status": 401,
+    "message": "Invalid or expired refresh token",
+    "code": "REFRESH_TOKEN_EXPIRED"
+  },
+  "POST /api/auth/logout": {
+    "status": 500,
+    "message": "Logout failed",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/auth/me/device-token": {
+    "status": 500,
+    "message": "Failed to register device token",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/posts": {
+    "status": 500,
+    "message": "Failed to create post",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/posts/:id/comments": {
+    "status": 400,
+    "message": "Comment text is required",
+    "code": "COMMENT_REQUIRED"
+  },
+  "PATCH /api/users/profile": {
+    "status": 500,
+    "message": "Failed to update profile",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/users/profile/links": {
+    "status": 500,
+    "message": "Failed to add link",
+    "code": "SERVER_ERROR"
+  },
+  "PATCH /api/users/profile/links/:id": {
+    "status": 500,
+    "message": "Failed to update link",
+    "code": "SERVER_ERROR"
+  },
+  "PATCH /api/location/me": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": null
+  },
+  "POST /api/location/saved": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": null
+  },
+  "PUT /api/todos/t1": {
+    "status": 500,
+    "message": "Internal server error",
+    "code": "SERVER_ERROR"
+  },
+  "POST /api/media/images": {
+    "status": 400,
+    "message": "Image file is required",
+    "code": "POST_MEDIA_REQUIRED"
+  }
+}
+`;

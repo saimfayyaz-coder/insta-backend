@@ -1,0 +1,1081 @@
+exports[`create post > a retried create with the same clientRequestId returns the first post 1`] = `
+[
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Post created",
+      "data": {
+        "post": {
+          "id": "<id:1>",
+          "author": {
+            "id": "<user:alice>",
+            "username": "alice",
+            "avatarUrl": null
+          },
+          "media": [
+            {
+              "id": "<id:2>",
+              "url": "https://cdn.test/post-7.webp",
+              "thumbUrl": "https://cdn.test/thumb-7.webp",
+              "width": 1080,
+              "height": 1080,
+              "altText": ""
+            }
+          ],
+          "aspectRatio": 1,
+          "caption": "",
+          "location": "",
+          "likeCount": 0,
+          "commentCount": 0,
+          "hideLikeCount": false,
+          "commentsDisabled": false,
+          "createdAt": "<date>",
+          "isLiked": false,
+          "isSaved": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Post already created",
+      "data": {
+        "post": {
+          "id": "<id:1>",
+          "author": {
+            "id": "<user:alice>",
+            "username": "alice",
+            "avatarUrl": null
+          },
+          "media": [
+            {
+              "id": "<id:2>",
+              "url": "https://cdn.test/post-7.webp",
+              "thumbUrl": "https://cdn.test/thumb-7.webp",
+              "width": 1080,
+              "height": 1080,
+              "altText": ""
+            }
+          ],
+          "aspectRatio": 1,
+          "caption": "",
+          "location": "",
+          "likeCount": 1,
+          "commentCount": 0,
+          "hideLikeCount": false,
+          "commentsDisabled": false,
+          "createdAt": "<date>",
+          "isLiked": true,
+          "isSaved": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`create post > a retried create with the same clientRequestId returns the first post 2`] = `
+{
+  "posts": 1,
+  "postsCount": 1
+}
+`;
+
+exports[`create post > creates a post from pending images, attaches them and counts it 1`] = `
+{
+  "status": 201,
+  "body": {
+    "success": true,
+    "message": "Post created",
+    "data": {
+      "post": {
+        "id": "<id:1>",
+        "author": {
+          "id": "<user:alice>",
+          "username": "alice",
+          "avatarUrl": null
+        },
+        "media": [
+          {
+            "id": "<id:2>",
+            "url": "https://cdn.test/post-2.webp",
+            "thumbUrl": "https://cdn.test/thumb-2.webp",
+            "width": 1080,
+            "height": 1080,
+            "altText": "second first"
+          },
+          {
+            "id": "<id:3>",
+            "url": "https://cdn.test/post-1.webp",
+            "thumbUrl": "https://cdn.test/thumb-1.webp",
+            "width": 1080,
+            "height": 1080,
+            "altText": ""
+          }
+        ],
+        "aspectRatio": 1,
+        "caption": "Hello #World #world @Bob and @carol",
+        "location": "Lahore",
+        "likeCount": 0,
+        "commentCount": 0,
+        "hideLikeCount": false,
+        "commentsDisabled": false,
+        "createdAt": "<date>",
+        "isLiked": false,
+        "isSaved": false
+      }
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`create post > creates a post from pending images, attaches them and counts it 2`] = `
+{
+  "hashtags": [
+    "world"
+  ],
+  "mentions": [
+    "bob",
+    "carol"
+  ],
+  "caption": "Hello #World #world @Bob and @carol",
+  "location": "Lahore",
+  "clientRequestId": null,
+  "mediaStatus": [
+    "attached",
+    "attached"
+  ],
+  "postsCount": 1
+}
+`;
+
+exports[`create post > every validation rule 1`] = `
+{
+  "noMedia": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "POST_MEDIA_REQUIRED"
+    }
+  },
+  "emptyMedia": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "POST_MEDIA_REQUIRED"
+    }
+  },
+  "tooManyMedia": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "POST_TOO_MANY_MEDIA"
+    }
+  },
+  "badMediaId": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "MEDIA_NOT_FOUND"
+    }
+  },
+  "duplicateMedia": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "MEDIA_NOT_FOUND"
+    }
+  },
+  "badAspect": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_ASPECT_RATIO"
+    }
+  },
+  "captionNotString": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "CAPTION_TOO_LONG"
+    }
+  },
+  "captionTooLong": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "CAPTION_TOO_LONG"
+    }
+  },
+  "tooManyHashtags": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "TOO_MANY_HASHTAGS"
+    }
+  },
+  "tooManyMentions": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "TOO_MANY_MENTIONS"
+    }
+  },
+  "locationTooLong": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "altTextsNotArray": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "altTextTooLong": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid post",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  }
+}
+`;
+
+exports[`create post > images that are missing, someone else's, already used or a different shape 1`] = `
+[
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Some images are missing or already used",
+      "data": null,
+      "errors": null,
+      "code": "MEDIA_NOT_FOUND"
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Some images are missing or already used",
+      "data": null,
+      "errors": null,
+      "code": "MEDIA_NOT_FOUND"
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Some images are missing or already used",
+      "data": null,
+      "errors": null,
+      "code": "MEDIA_NOT_FOUND"
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Images do not match the post shape",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_ASPECT_RATIO"
+    }
+  }
+]
+`;
+
+exports[`create post > more than 25 posts in an hour is rate limited 1`] = `
+{
+  "status": 429,
+  "body": {
+    "success": false,
+    "message": "Too many posts, try again later",
+    "data": null,
+    "errors": null,
+    "code": "RATE_LIMITED"
+  }
+}
+`;
+
+exports[`delete post > removes the post and everything attached to it 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Post deleted",
+    "data": {
+      "postId": "<post>"
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`delete post > removes the post and everything attached to it 2`] = `
+{
+  "posts": 1,
+  "media": 1,
+  "likes": 1,
+  "comments": 1,
+  "notifications": [
+    "<id:1>"
+  ],
+  "postsCount": 1,
+  "cloudinaryDeletes": [
+    "instagram/posts/post-52",
+    "instagram/posts/thumbs/thumb-52"
+  ]
+}
+`;
+
+exports[`delete post > someone else's post is 403; bad id and missing post are 404 1`] = `
+[
+  {
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "You can only delete your own posts",
+      "data": null,
+      "errors": null,
+      "code": "FORBIDDEN"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`delete post > someone else's post is 403; bad id and missing post are 404 2`] = `
+{
+  "posts": 1
+}
+`;
+
+exports[`feed > own and followed users' posts, newest first, with like state 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Feed fetched",
+    "data": {
+      "posts": [
+        {
+          "id": "<post:bob2>",
+          "author": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "avatarUrl": null
+          },
+          "media": [
+            {
+              "id": "<id:1>",
+              "url": "https://cdn.test/post-38.webp",
+              "thumbUrl": "https://cdn.test/thumb-38.webp",
+              "width": 1080,
+              "height": 1080,
+              "altText": ""
+            }
+          ],
+          "aspectRatio": 1,
+          "caption": "bob 2",
+          "location": "",
+          "likeCount": null,
+          "commentCount": 0,
+          "hideLikeCount": true,
+          "commentsDisabled": true,
+          "createdAt": "<date>",
+          "isLiked": false,
+          "isSaved": false
+        },
+        {
+          "id": "<post:alice1>",
+          "author": {
+            "id": "<user:alice>",
+            "username": "alice",
+            "avatarUrl": null
+          },
+          "media": [
+            {
+              "id": "<id:2>",
+              "url": "https://cdn.test/post-37.webp",
+              "thumbUrl": "https://cdn.test/thumb-37.webp",
+              "width": 1080,
+              "height": 1080,
+              "altText": ""
+            }
+          ],
+          "aspectRatio": 1,
+          "caption": "alice 1",
+          "location": "",
+          "likeCount": 0,
+          "commentCount": 0,
+          "hideLikeCount": false,
+          "commentsDisabled": false,
+          "createdAt": "<date>",
+          "isLiked": false,
+          "isSaved": false
+        },
+        {
+          "id": "<post:bob1>",
+          "author": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "avatarUrl": null
+          },
+          "media": [
+            {
+              "id": "<id:3>",
+              "url": "https://cdn.test/post-35.webp",
+              "thumbUrl": "https://cdn.test/thumb-35.webp",
+              "width": 1080,
+              "height": 1080,
+              "altText": ""
+            }
+          ],
+          "aspectRatio": 1,
+          "caption": "bob 1",
+          "location": "",
+          "likeCount": 1,
+          "commentCount": 0,
+          "hideLikeCount": false,
+          "commentsDisabled": false,
+          "createdAt": "<date>",
+          "isLiked": true,
+          "isSaved": false
+        }
+      ],
+      "nextCursor": null
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`feed > pages with limit and cursor; a bad cursor is 400 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Feed fetched",
+      "data": {
+        "posts": [
+          {
+            "id": "<post:bob2>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:1>",
+                "url": "https://cdn.test/post-42.webp",
+                "thumbUrl": "https://cdn.test/thumb-42.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 2",
+            "location": "",
+            "likeCount": null,
+            "commentCount": 0,
+            "hideLikeCount": true,
+            "commentsDisabled": true,
+            "createdAt": "<date>",
+            "isLiked": false,
+            "isSaved": false
+          },
+          {
+            "id": "<post:alice1>",
+            "author": {
+              "id": "<user:alice>",
+              "username": "alice",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:2>",
+                "url": "https://cdn.test/post-41.webp",
+                "thumbUrl": "https://cdn.test/thumb-41.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "alice 1",
+            "location": "",
+            "likeCount": 0,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": false,
+            "isSaved": false
+          }
+        ],
+        "nextCursor": "<cursor>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Feed fetched",
+      "data": {
+        "posts": [
+          {
+            "id": "<post:bob1>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:3>",
+                "url": "https://cdn.test/post-39.webp",
+                "thumbUrl": "https://cdn.test/thumb-39.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 1",
+            "location": "",
+            "likeCount": 1,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": true,
+            "isSaved": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid cursor",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  }
+]
+`;
+
+exports[`feed > posts of deleted accounts are skipped; an empty feed is fine 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Feed fetched",
+      "data": {
+        "posts": [
+          {
+            "id": "<post:alice1>",
+            "author": {
+              "id": "<user:alice>",
+              "username": "alice",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:1>",
+                "url": "https://cdn.test/post-45.webp",
+                "thumbUrl": "https://cdn.test/thumb-45.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "alice 1",
+            "location": "",
+            "likeCount": 0,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": false,
+            "isSaved": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Feed fetched",
+      "data": {
+        "posts": [],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`get post > bad id, missing post and deleted author are 404 1`] = `
+[
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`get post > one post with like state; hidden counts only for the author 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Post fetched",
+      "data": {
+        "post": {
+          "id": "<post>",
+          "author": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "avatarUrl": null
+          },
+          "media": [
+            {
+              "id": "<id:1>",
+              "url": "https://cdn.test/post-50.webp",
+              "thumbUrl": "https://cdn.test/thumb-50.webp",
+              "width": 1080,
+              "height": 1080,
+              "altText": ""
+            }
+          ],
+          "aspectRatio": 1,
+          "caption": "a test post",
+          "location": "",
+          "likeCount": null,
+          "commentCount": 0,
+          "hideLikeCount": true,
+          "commentsDisabled": false,
+          "createdAt": "<date>",
+          "isLiked": true,
+          "isSaved": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Post fetched",
+      "data": {
+        "post": {
+          "id": "<post>",
+          "author": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "avatarUrl": null
+          },
+          "media": [
+            {
+              "id": "<id:1>",
+              "url": "https://cdn.test/post-50.webp",
+              "thumbUrl": "https://cdn.test/thumb-50.webp",
+              "width": 1080,
+              "height": 1080,
+              "altText": ""
+            }
+          ],
+          "aspectRatio": 1,
+          "caption": "a test post",
+          "location": "",
+          "likeCount": 1,
+          "commentCount": 0,
+          "hideLikeCount": true,
+          "commentsDisabled": false,
+          "createdAt": "<date>",
+          "isLiked": false,
+          "isSaved": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`user posts > a user's posts newest first, paged, with like state 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Posts fetched",
+      "data": {
+        "posts": [
+          {
+            "id": "<post:bob2>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:1>",
+                "url": "https://cdn.test/post-49.webp",
+                "thumbUrl": "https://cdn.test/thumb-49.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 2",
+            "location": "",
+            "likeCount": 0,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": false,
+            "isSaved": false
+          },
+          {
+            "id": "<post:bob1>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:2>",
+                "url": "https://cdn.test/post-48.webp",
+                "thumbUrl": "https://cdn.test/thumb-48.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 1",
+            "location": "",
+            "likeCount": 1,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": true,
+            "isSaved": false
+          },
+          {
+            "id": "<post:bob0>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:3>",
+                "url": "https://cdn.test/post-47.webp",
+                "thumbUrl": "https://cdn.test/thumb-47.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 0",
+            "location": "",
+            "likeCount": 0,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": false,
+            "isSaved": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Posts fetched",
+      "data": {
+        "posts": [
+          {
+            "id": "<post:bob2>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:1>",
+                "url": "https://cdn.test/post-49.webp",
+                "thumbUrl": "https://cdn.test/thumb-49.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 2",
+            "location": "",
+            "likeCount": 0,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": false,
+            "isSaved": false
+          },
+          {
+            "id": "<post:bob1>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:2>",
+                "url": "https://cdn.test/post-48.webp",
+                "thumbUrl": "https://cdn.test/thumb-48.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 1",
+            "location": "",
+            "likeCount": 1,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": true,
+            "isSaved": false
+          }
+        ],
+        "nextCursor": "<cursor>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Posts fetched",
+      "data": {
+        "posts": [
+          {
+            "id": "<post:bob0>",
+            "author": {
+              "id": "<user:bob>",
+              "username": "bob",
+              "avatarUrl": null
+            },
+            "media": [
+              {
+                "id": "<id:3>",
+                "url": "https://cdn.test/post-47.webp",
+                "thumbUrl": "https://cdn.test/thumb-47.webp",
+                "width": 1080,
+                "height": 1080,
+                "altText": ""
+              }
+            ],
+            "aspectRatio": 1,
+            "caption": "bob 0",
+            "location": "",
+            "likeCount": 0,
+            "commentCount": 0,
+            "hideLikeCount": false,
+            "commentsDisabled": false,
+            "createdAt": "<date>",
+            "isLiked": false,
+            "isSaved": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`user posts > bad id, missing user and bad cursor 1`] = `
+[
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid cursor",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  }
+]
+`;

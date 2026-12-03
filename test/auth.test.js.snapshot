@@ -1,0 +1,993 @@
+exports[`check username > every answer 1`] = `
+{
+  "missing": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Username is required",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username is required"
+        ]
+      },
+      "code": "USERNAME_REQUIRED"
+    }
+  },
+  "blank": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Username is required",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username is required"
+        ]
+      },
+      "code": "USERNAME_REQUIRED"
+    }
+  },
+  "short": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Username must be at least 3 characters",
+      "data": {
+        "isAvailable": false
+      },
+      "errors": {
+        "username": [
+          "Username must be at least 3 characters"
+        ]
+      },
+      "code": "INVALID_USERNAME"
+    }
+  },
+  "long": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Username cannot exceed 30 characters",
+      "data": {
+        "isAvailable": false
+      },
+      "errors": {
+        "username": [
+          "Username cannot exceed 30 characters"
+        ]
+      },
+      "code": "INVALID_USERNAME"
+    }
+  },
+  "badChars": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Username can only contain letters, numbers, periods, and underscores",
+      "data": {
+        "isAvailable": false
+      },
+      "errors": {
+        "username": [
+          "Username can only contain letters, numbers, periods, and underscores"
+        ]
+      },
+      "code": "INVALID_USERNAME"
+    }
+  },
+  "taken": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Username is already taken",
+      "data": {
+        "username": "taken_name",
+        "isAvailable": false
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "free": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Username is available",
+      "data": {
+        "username": "fresh.name",
+        "isAvailable": true
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+}
+`;
+
+exports[`forgot and reset password > forgot, verify the code, reset, then log in with the new password 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Verification code sent to your email",
+      "data": {
+        "email": "alice@test.dev"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Code verified",
+      "data": {
+        "resetToken": "<jwt>",
+        "email": "alice@test.dev"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Password reset successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "isVerified": true
+        },
+        "accessToken": "<jwt>",
+        "refreshToken": "<jwt>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Incorrect password",
+      "data": null,
+      "errors": {
+        "password": [
+          "INCORRECT_PASSWORD"
+        ]
+      },
+      "code": "INCORRECT_PASSWORD"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Login successful",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "",
+          "website": "",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        },
+        "accessToken": "<jwt>",
+        "refreshToken": "<jwt>"
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`forgot and reset password > forgot-password errors and lookup by email 1`] = `
+{
+  "missing": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Username or email is required",
+      "data": null,
+      "errors": {
+        "identifier": [
+          "Username or email is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "unknown": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "No account found with this username or email",
+      "data": null,
+      "errors": {
+        "identifier": [
+          "No account found with this username or email"
+        ]
+      },
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  "byEmail": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Verification code sent to your email",
+      "data": {
+        "email": "alice@test.dev"
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+}
+`;
+
+exports[`forgot and reset password > reset-password errors 1`] = `
+{
+  "empty": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "email": [
+          "Email is required"
+        ],
+        "resetToken": [
+          "Reset token is required"
+        ],
+        "newPassword": [
+          "Password is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "shortPassword": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "newPassword": [
+          "Password must be at least 6 characters"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "badToken": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Reset link or token has expired or is invalid. Please request a new code.",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_RESET_TOKEN"
+    }
+  },
+  "wrongPurpose": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid reset token.",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_RESET_TOKEN"
+    }
+  },
+  "otherEmail": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid reset token.",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_RESET_TOKEN"
+    }
+  },
+  "deletedUser": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  }
+}
+`;
+
+exports[`login and tokens > current user and device token 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Current user fetched successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "isVerified": true
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Device token is required",
+      "data": null,
+      "errors": null,
+      "code": "DEVICE_TOKEN_REQUIRED"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Device token registered successfully",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "username": "alice",
+    "name": "alice name",
+    "isVerified": true,
+    "hasPassword": true,
+    "otpPending": false,
+    "hasRefreshToken": false,
+    "deviceToken": "device-123"
+  },
+  {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Access token is required",
+      "data": null,
+      "errors": null,
+      "code": "TOKEN_REQUIRED"
+    }
+  }
+]
+`;
+
+exports[`login and tokens > login by username or email, and every failure 1`] = `
+{
+  "empty": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "identifier": [
+          "Username or email is required"
+        ],
+        "password": [
+          "Password is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "byUsername": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Login successful",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "",
+          "website": "",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        },
+        "accessToken": "<jwt>",
+        "refreshToken": "<jwt>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "byEmail": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Login successful",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "",
+          "website": "",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        },
+        "accessToken": "<jwt>",
+        "refreshToken": "<jwt>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "unknown": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "No account found with this username or email",
+      "data": null,
+      "errors": {
+        "identifier": [
+          "USER_NOT_FOUND"
+        ]
+      },
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  "wrongPassword": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Incorrect password",
+      "data": null,
+      "errors": {
+        "password": [
+          "INCORRECT_PASSWORD"
+        ]
+      },
+      "code": "INCORRECT_PASSWORD"
+    }
+  },
+  "unverified": {
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "Your email is not verified. A new confirmation code has been sent.",
+      "data": {
+        "email": "unverified@test.dev",
+        "username": "unverified",
+        "requiresVerification": true
+      },
+      "errors": null,
+      "code": "EMAIL_NOT_VERIFIED"
+    }
+  },
+  "unverifiedState": {
+    "username": "unverified",
+    "name": "unverified name",
+    "isVerified": false,
+    "hasPassword": true,
+    "otpPending": true,
+    "hasRefreshToken": false,
+    "deviceToken": null
+  }
+}
+`;
+
+exports[`login and tokens > refresh and logout with missing or bad tokens 1`] = `
+{
+  "refreshMissing": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Refresh token is required",
+      "data": null,
+      "errors": null,
+      "code": "REFRESH_TOKEN_REQUIRED"
+    }
+  },
+  "refreshGarbage": {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid or expired refresh token",
+      "data": null,
+      "errors": null,
+      "code": "REFRESH_TOKEN_EXPIRED"
+    }
+  },
+  "logoutEmpty": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Logout successful",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  "logoutGarbage": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Logout successful",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  }
+}
+`;
+
+exports[`login and tokens > refresh works until logout 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Token refreshed successfully",
+      "data": {
+        "accessToken": "<jwt>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Logout successful",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid refresh token",
+      "data": null,
+      "errors": null,
+      "code": "REFRESH_TOKEN_INVALID"
+    }
+  }
+]
+`;
+
+exports[`signup and verify > resend-otp 1`] = `
+{
+  "missing": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Email is required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "unknown": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  "alreadyVerified": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Email is already verified",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "forReset": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "A new verification code has been sent to your email",
+      "data": {
+        "email": "verified@test.dev"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "pending": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "A new verification code has been sent to your email",
+      "data": {
+        "email": "pending@test.dev"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "pendingState": {
+    "username": "pending",
+    "name": "pending name",
+    "isVerified": false,
+    "hasPassword": true,
+    "otpPending": true,
+    "hasRefreshToken": false,
+    "deviceToken": null
+  }
+}
+`;
+
+exports[`signup and verify > signup validation 1`] = `
+{
+  "empty": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username is required"
+        ],
+        "email": [
+          "Email is required"
+        ],
+        "password": [
+          "Password is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "shortUsername": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username must be at least 3 characters"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "badUsername": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username can only contain letters, numbers, periods, and underscores"
+        ],
+        "email": [
+          "Please enter a valid email address"
+        ],
+        "password": [
+          "Password must be at least 6 characters"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "blankEmail": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "email": [
+          "Email is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "spacedEmail": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "email": [
+          "Please enter a valid email address"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  }
+}
+`;
+
+exports[`signup and verify > signup, verify with the emailed code, then log in 1`] = `
+[
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Verification code sent to your email",
+      "data": {
+        "email": "new@test.dev",
+        "username": "new.user",
+        "requiresOtp": true
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "username": "new.user",
+    "name": "New Person",
+    "isVerified": false,
+    "hasPassword": true,
+    "otpPending": true,
+    "hasRefreshToken": false,
+    "deviceToken": null
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Incorrect verification code. Please check and try again.",
+      "data": null,
+      "errors": {
+        "otp": [
+          "Incorrect verification code"
+        ]
+      },
+      "code": "INVALID_OTP"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Email verified successfully",
+      "data": {
+        "user": {
+          "id": "<id:1>",
+          "name": "New Person",
+          "username": "new.user",
+          "email": "new@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "",
+          "website": "",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        },
+        "accessToken": "<jwt>",
+        "refreshToken": "<jwt>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "username": "new.user",
+    "name": "New Person",
+    "isVerified": true,
+    "hasPassword": true,
+    "otpPending": false,
+    "hasRefreshToken": true,
+    "deviceToken": null
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Login successful",
+      "data": {
+        "user": {
+          "id": "<id:1>",
+          "name": "New Person",
+          "username": "new.user",
+          "email": "new@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "",
+          "website": "",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        },
+        "accessToken": "<jwt>",
+        "refreshToken": "<jwt>"
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`signup and verify > taken email and username; an unfinished signup can be retried 1`] = `
+[
+  {
+    "status": 409,
+    "body": {
+      "success": false,
+      "message": "An account with this email already exists",
+      "data": null,
+      "errors": {
+        "email": [
+          "An account with this email already exists"
+        ]
+      },
+      "code": "EMAIL_ALREADY_EXISTS"
+    }
+  },
+  {
+    "status": 409,
+    "body": {
+      "success": false,
+      "message": "This username is already taken",
+      "data": null,
+      "errors": {
+        "username": [
+          "This username is already taken"
+        ]
+      },
+      "code": "USERNAME_ALREADY_EXISTS"
+    }
+  },
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Verification code sent to your email",
+      "data": {
+        "email": "draft@test.dev",
+        "username": "draft_one",
+        "requiresOtp": true
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Verification code sent to your email",
+      "data": {
+        "email": "draft@test.dev",
+        "username": "draft_two",
+        "requiresOtp": true
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "username": "draft_two",
+    "name": "Renamed",
+    "isVerified": false,
+    "hasPassword": true,
+    "otpPending": true,
+    "hasRefreshToken": false,
+    "deviceToken": null
+  },
+  2
+]
+`;
+
+exports[`signup and verify > verify-otp errors 1`] = `
+{
+  "missing": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Email and 6-digit verification code are required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "unknown": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  },
+  "noPending": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "No verification code pending. Please request a new one.",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_OTP"
+    }
+  },
+  "expired": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Verification code has expired. Please request a new code.",
+      "data": null,
+      "errors": null,
+      "code": "OTP_EXPIRED"
+    }
+  }
+}
+`;

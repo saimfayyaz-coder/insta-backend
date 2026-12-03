@@ -1,0 +1,539 @@
+exports[`my location > missing or zero coordinates are 400; out of range is a 500 1`] = `
+[
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Latitude and longitude are required",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Latitude and longitude are required",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Latitude and longitude are required",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Location saved successfully",
+      "data": {
+        "location": {
+          "latitude": 200,
+          "longitude": 74,
+          "updatedAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`my location > not set, set, moved, and everyone else's 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Location not set",
+      "data": {
+        "location": null,
+        "hasSetLocation": false
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Location saved successfully",
+      "data": {
+        "location": {
+          "latitude": 31.5,
+          "longitude": 74.3,
+          "updatedAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Location saved successfully",
+      "data": {
+        "location": {
+          "latitude": 33.6,
+          "longitude": 73.1,
+          "updatedAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Location fetched successfully",
+      "data": {
+        "location": {
+          "latitude": 33.6,
+          "longitude": 73.1,
+          "updatedAt": "<date>"
+        },
+        "hasSetLocation": true
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users locations fetched successfully",
+      "data": {
+        "users": [
+          {
+            "userId": "<user:bob>",
+            "name": "bob name",
+            "latitude": 24.8,
+            "longitude": 67,
+            "updatedAt": "<date>"
+          }
+        ]
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`saved locations > another user's saved places, paged 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "User locations fetched successfully",
+      "data": {
+        "locations": [
+          {
+            "id": "<id:1>",
+            "name": "place 3",
+            "description": "",
+            "latitude": 3,
+            "longitude": 3,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:2>",
+            "name": "place 2",
+            "description": "",
+            "latitude": 2,
+            "longitude": 2,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:3>",
+            "name": "place 1",
+            "description": "",
+            "latitude": 1,
+            "longitude": 1,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:4>",
+            "name": "place 0",
+            "description": "",
+            "latitude": 0,
+            "longitude": 0,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 6,
+          "total": 4,
+          "hasMore": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "User locations fetched successfully",
+      "data": {
+        "locations": [
+          {
+            "id": "<id:1>",
+            "name": "place 3",
+            "description": "",
+            "latitude": 3,
+            "longitude": 3,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:2>",
+            "name": "place 2",
+            "description": "",
+            "latitude": 2,
+            "longitude": 2,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:3>",
+            "name": "place 1",
+            "description": "",
+            "latitude": 1,
+            "longitude": 1,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 3,
+          "total": 4,
+          "hasMore": true
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "User locations fetched successfully",
+      "data": {
+        "locations": [
+          {
+            "id": "<id:4>",
+            "name": "place 0",
+            "description": "",
+            "latitude": 0,
+            "longitude": 0,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          }
+        ],
+        "pagination": {
+          "page": 2,
+          "limit": 3,
+          "total": 4,
+          "hasMore": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "User locations fetched successfully",
+      "data": {
+        "locations": [
+          {
+            "id": "<id:1>",
+            "name": "place 3",
+            "description": "",
+            "latitude": 3,
+            "longitude": 3,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:2>",
+            "name": "place 2",
+            "description": "",
+            "latitude": 2,
+            "longitude": 2,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:3>",
+            "name": "place 1",
+            "description": "",
+            "latitude": 1,
+            "longitude": 1,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          },
+          {
+            "id": "<id:4>",
+            "name": "place 0",
+            "description": "",
+            "latitude": 0,
+            "longitude": 0,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "<relative>"
+          }
+        ],
+        "pagination": {
+          "page": 1,
+          "limit": 6,
+          "total": 4,
+          "hasMore": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 500,
+    "body": {
+      "success": false,
+      "message": "Internal server error",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`saved locations > save, list mine newest first, delete 1`] = `
+[
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Location saved successfully",
+      "data": {
+        "location": {
+          "id": "<id:1>",
+          "name": "Home",
+          "description": "my place",
+          "latitude": 31.5,
+          "longitude": 74.3,
+          "category": "home",
+          "placeId": null,
+          "isPoi": false,
+          "createdAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Location saved successfully",
+      "data": {
+        "location": {
+          "id": "<id:2>",
+          "name": "Cafe",
+          "description": "",
+          "latitude": 31.6,
+          "longitude": 74.4,
+          "category": "other",
+          "placeId": "place-1",
+          "isPoi": true,
+          "createdAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Saved locations fetched successfully",
+      "data": {
+        "locations": [
+          {
+            "id": "<id:2>",
+            "name": "Cafe",
+            "description": "",
+            "latitude": 31.6,
+            "longitude": 74.4,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "Today"
+          },
+          {
+            "id": "<id:1>",
+            "name": "Home",
+            "description": "my place",
+            "latitude": 31.5,
+            "longitude": 74.3,
+            "category": "home",
+            "createdAt": "<date>",
+            "formattedDate": "Today"
+          }
+        ]
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Location deleted successfully",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Location not found",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Saved locations fetched successfully",
+      "data": {
+        "locations": [
+          {
+            "id": "<id:2>",
+            "name": "Cafe",
+            "description": "",
+            "latitude": 31.6,
+            "longitude": 74.4,
+            "category": "other",
+            "createdAt": "<date>",
+            "formattedDate": "Today"
+          }
+        ]
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`saved locations > validation, someone else's place, and a malformed id 1`] = `
+{
+  "empty": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "name": [
+          "Name is required"
+        ],
+        "location": [
+          "Latitude and longitude are required"
+        ]
+      },
+      "code": null
+    }
+  },
+  "blankName": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "name": [
+          "Name is required"
+        ]
+      },
+      "code": null
+    }
+  },
+  "badCategory": {
+    "status": 500,
+    "body": {
+      "success": false,
+      "message": "Internal server error",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  "othersPlace": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Location not found",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  "malformedId": {
+    "status": 500,
+    "body": {
+      "success": false,
+      "message": "Internal server error",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  }
+}
+`;

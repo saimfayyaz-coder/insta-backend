@@ -1,0 +1,177 @@
+exports[`notifications > lists only mine, newest first, with the sender's name 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Notifications fetched successfully",
+    "data": [
+      {
+        "_id": "<notification:newer>",
+        "recipient": "<user:alice>",
+        "sender": null,
+        "type": "system",
+        "title": "New like",
+        "body": "welcome",
+        "isRead": false,
+        "createdAt": "<date>",
+        "updatedAt": "<date>",
+        "__v": 0
+      },
+      {
+        "_id": "<notification:older>",
+        "recipient": "<user:alice>",
+        "sender": {
+          "_id": "<user:bob>",
+          "name": "bob name"
+        },
+        "type": "post_like",
+        "title": "New like",
+        "body": "bob liked your post",
+        "data": {
+          "postId": "p1"
+        },
+        "isRead": false,
+        "createdAt": "<date>",
+        "updatedAt": "<date>",
+        "__v": 0
+      }
+    ],
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`notifications > mark all read touches only mine 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "All notifications marked as read",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  [
+    {
+      "_id": "<notification:older>",
+      "isRead": true
+    },
+    {
+      "_id": "<notification:newer>",
+      "isRead": true
+    },
+    {
+      "_id": "<notification:bobs>",
+      "isRead": false
+    }
+  ]
+]
+`;
+
+exports[`notifications > mark one read: mine, someone else's, missing, malformed 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Notification marked as read",
+      "data": {
+        "_id": "<notification:older>",
+        "recipient": "<user:alice>",
+        "sender": "<user:bob>",
+        "type": "post_like",
+        "title": "New like",
+        "body": "bob liked your post",
+        "data": {
+          "postId": "p1"
+        },
+        "isRead": true,
+        "createdAt": "<date>",
+        "updatedAt": "<date>",
+        "__v": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Notification not found",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Notification not found",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 500,
+    "body": {
+      "success": false,
+      "message": "Failed to mark notification as read",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`notifications > routes need a login 1`] = `
+{
+  "status": 401,
+  "body": {
+    "success": false,
+    "message": "Access token is required",
+    "data": null,
+    "errors": null,
+    "code": "TOKEN_REQUIRED"
+  }
+}
+`;
+
+exports[`notifications > test push endpoint needs no login and saves a notification 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Test notification sent successfully",
+      "data": {
+        "recipient": "<id:1>",
+        "sender": "<id:2>",
+        "type": "FRIEND_REQUEST",
+        "title": "New Friend Request",
+        "body": "Saim Fayyaz sent you a friend request",
+        "data": {
+          "type": "FRIEND_REQUEST",
+          "requestId": "mock-request-001",
+          "senderId": "<id:2>"
+        },
+        "isRead": false,
+        "_id": "<id:3>",
+        "createdAt": "<date>",
+        "updatedAt": "<date>",
+        "__v": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  0,
+  4
+]
+`;

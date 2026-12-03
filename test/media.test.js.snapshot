@@ -1,0 +1,156 @@
+exports[`upload post image > 30 unposted images is the limit 1`] = `
+{
+  "status": 429,
+  "body": {
+    "success": false,
+    "message": "Too many unposted images",
+    "data": null,
+    "errors": null,
+    "code": "RATE_LIMITED"
+  }
+}
+`;
+
+exports[`upload post image > images left unposted for a day are cleaned up on the next upload 1`] = `
+[
+  201,
+  3,
+  true,
+  []
+]
+`;
+
+exports[`upload post image > missing file, bad shape, wrong type, broken image, too large 1`] = `
+{
+  "noFile": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Image file is required",
+      "data": null,
+      "errors": null,
+      "code": "POST_MEDIA_REQUIRED"
+    }
+  },
+  "noAspect": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Unsupported aspect ratio",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_ASPECT_RATIO"
+    }
+  },
+  "badAspect": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Unsupported aspect ratio",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_ASPECT_RATIO"
+    }
+  },
+  "wrongType": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Only JPEG, PNG, and WebP images are allowed",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_IMAGE"
+    }
+  },
+  "broken": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "File is not a valid image",
+      "data": null,
+      "errors": null,
+      "code": "INVALID_IMAGE"
+    }
+  },
+  "tooLarge": {
+    "status": 413,
+    "body": {
+      "success": false,
+      "message": "Image is too large",
+      "data": null,
+      "errors": null,
+      "code": "FILE_TOO_LARGE"
+    }
+  }
+}
+`;
+
+exports[`upload post image > missing file, bad shape, wrong type, broken image, too large 2`] = `
+{
+  "media": 0,
+  "uploads": 0
+}
+`;
+
+exports[`upload post image > stores a resized image and thumbnail as pending media 1`] = `
+[
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Image uploaded",
+      "data": {
+        "media": {
+          "id": "<id:1>",
+          "url": "https://cdn.test/instagram/posts/fake-1.webp",
+          "thumbUrl": "https://cdn.test/instagram/posts/thumbs/fake-2.webp",
+          "width": 1080,
+          "height": 1080
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Image uploaded",
+      "data": {
+        "media": {
+          "id": "<id:2>",
+          "url": "https://cdn.test/instagram/posts/fake-3.webp",
+          "thumbUrl": "https://cdn.test/instagram/posts/thumbs/fake-4.webp",
+          "width": 1080,
+          "height": 1350
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  [
+    {
+      "owner": "<user:alice>",
+      "width": 1080,
+      "height": 1080,
+      "aspectRatio": 1,
+      "status": "pending"
+    },
+    {
+      "owner": "<user:alice>",
+      "width": 1080,
+      "height": 1350,
+      "aspectRatio": 0.8,
+      "status": "pending"
+    }
+  ],
+  [
+    "instagram/posts/fake-1",
+    "instagram/posts/fake-3",
+    "instagram/posts/thumbs/fake-2",
+    "instagram/posts/thumbs/fake-4"
+  ]
+]
+`;

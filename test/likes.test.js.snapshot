@@ -1,0 +1,591 @@
+exports[`auth on like routes > no token, a bad token and a deleted user are 401 1`] = `
+[
+  {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Access token is required",
+      "data": null,
+      "errors": null,
+      "code": "TOKEN_REQUIRED"
+    }
+  },
+  {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Invalid access token",
+      "data": null,
+      "errors": null,
+      "code": "TOKEN_INVALID"
+    }
+  },
+  {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`like post > hidden like count: others see null, the author sees the number 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Liked",
+      "data": {
+        "postId": "<post:hidden>",
+        "isLiked": true,
+        "likeCount": null
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Liked",
+      "data": {
+        "postId": "<post:hidden>",
+        "isLiked": true,
+        "likeCount": 2
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`like post > like, unlike, like sends only one notification 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Liked",
+    "data": {
+      "postId": "<post>",
+      "isLiked": true,
+      "likeCount": 1
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`like post > like, unlike, like sends only one notification 2`] = `
+{
+  "likeCount": 1,
+  "likedBy": [
+    "<user:bob>"
+  ],
+  "notifications": [
+    {
+      "recipient": "<user:alice>",
+      "sender": "<user:bob>",
+      "type": "post_like",
+      "title": "New like",
+      "body": "bob liked your post",
+      "data": {
+        "type": "post_like",
+        "postId": "<post>"
+      }
+    }
+  ],
+  "pushes": [
+    {
+      "token": "alice-device",
+      "notification": {
+        "title": "New like",
+        "body": "bob liked your post"
+      },
+      "data": {
+        "type": "post_like",
+        "postId": "<post>"
+      }
+    }
+  ]
+}
+`;
+
+exports[`like post > liking again returns the current state without a second like or notification 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Already liked",
+    "data": {
+      "postId": "<post>",
+      "isLiked": true,
+      "likeCount": 1
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`like post > liking again returns the current state without a second like or notification 2`] = `
+{
+  "likeCount": 1,
+  "likedBy": [
+    "<user:bob>"
+  ],
+  "notifications": [
+    {
+      "recipient": "<user:alice>",
+      "sender": "<user:bob>",
+      "type": "post_like",
+      "title": "New like",
+      "body": "bob liked your post",
+      "data": {
+        "type": "post_like",
+        "postId": "<post>"
+      }
+    }
+  ],
+  "pushes": [
+    {
+      "token": "alice-device",
+      "notification": {
+        "title": "New like",
+        "body": "bob liked your post"
+      },
+      "data": {
+        "type": "post_like",
+        "postId": "<post>"
+      }
+    }
+  ]
+}
+`;
+
+exports[`like post > liking someone else's post saves the like, counts it and notifies the author 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Liked",
+    "data": {
+      "postId": "<post>",
+      "isLiked": true,
+      "likeCount": 1
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`like post > liking someone else's post saves the like, counts it and notifies the author 2`] = `
+{
+  "likeCount": 1,
+  "likedBy": [
+    "<user:bob>"
+  ],
+  "notifications": [
+    {
+      "recipient": "<user:alice>",
+      "sender": "<user:bob>",
+      "type": "post_like",
+      "title": "New like",
+      "body": "bob liked your post",
+      "data": {
+        "type": "post_like",
+        "postId": "<post>"
+      }
+    }
+  ],
+  "pushes": [
+    {
+      "token": "alice-device",
+      "notification": {
+        "title": "New like",
+        "body": "bob liked your post"
+      },
+      "data": {
+        "type": "post_like",
+        "postId": "<post>"
+      }
+    }
+  ]
+}
+`;
+
+exports[`like post > liking your own post does not notify you 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Liked",
+    "data": {
+      "postId": "<post>",
+      "isLiked": true,
+      "likeCount": 1
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`like post > liking your own post does not notify you 2`] = `
+{
+  "likeCount": 1,
+  "likedBy": [
+    "<user:alice>"
+  ],
+  "notifications": [],
+  "pushes": []
+}
+`;
+
+exports[`like post > missing, malformed and orphaned posts are 404 1`] = `
+[
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`like post > too many like toggles in a minute are rate limited 1`] = `
+{
+  "status": 429,
+  "body": {
+    "success": false,
+    "message": "Too many likes, try again later",
+    "data": null,
+    "errors": null,
+    "code": "RATE_LIMITED"
+  }
+}
+`;
+
+exports[`post likers > an invalid cursor is 400 and a missing post is 404 1`] = `
+[
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid cursor",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Post not found",
+      "data": null,
+      "errors": null,
+      "code": "POST_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`post likers > likes from deleted accounts are skipped 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Likers fetched",
+    "data": {
+      "users": [
+        {
+          "id": "<user:erin>",
+          "username": "erin",
+          "name": "erin name",
+          "avatarUrl": "https://cdn.test/erin.webp",
+          "isFollowing": true
+        },
+        {
+          "id": "<user:carol>",
+          "username": "carol",
+          "name": "carol name",
+          "avatarUrl": null,
+          "isFollowing": true
+        },
+        {
+          "id": "<user:bob>",
+          "username": "bob",
+          "name": "bob name",
+          "avatarUrl": null,
+          "isFollowing": false
+        }
+      ],
+      "nextCursor": null
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`post likers > lists likers newest first with the viewer's follow state 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Likers fetched",
+    "data": {
+      "users": [
+        {
+          "id": "<user:erin>",
+          "username": "erin",
+          "name": "erin name",
+          "avatarUrl": "https://cdn.test/erin.webp",
+          "isFollowing": true
+        },
+        {
+          "id": "<user:dave>",
+          "username": "dave",
+          "name": "dave name",
+          "avatarUrl": null,
+          "isFollowing": false
+        },
+        {
+          "id": "<user:carol>",
+          "username": "carol",
+          "name": "carol name",
+          "avatarUrl": null,
+          "isFollowing": true
+        },
+        {
+          "id": "<user:bob>",
+          "username": "bob",
+          "name": "bob name",
+          "avatarUrl": null,
+          "isFollowing": false
+        }
+      ],
+      "nextCursor": null
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`post likers > out-of-range limits are clamped 1`] = `
+[
+  {
+    "limit": "0",
+    "count": 4,
+    "hasMore": false
+  },
+  {
+    "limit": "-5",
+    "count": 1,
+    "hasMore": true
+  },
+  {
+    "limit": "abc",
+    "count": 4,
+    "hasMore": false
+  },
+  {
+    "limit": "999",
+    "count": 4,
+    "hasMore": false
+  },
+  {
+    "limit": "1",
+    "count": 1,
+    "hasMore": true
+  }
+]
+`;
+
+exports[`post likers > pages through likers with limit and cursor 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Likers fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:erin>",
+            "username": "erin",
+            "name": "erin name",
+            "avatarUrl": "https://cdn.test/erin.webp",
+            "isFollowing": true
+          },
+          {
+            "id": "<user:dave>",
+            "username": "dave",
+            "name": "dave name",
+            "avatarUrl": null,
+            "isFollowing": false
+          },
+          {
+            "id": "<user:carol>",
+            "username": "carol",
+            "name": "carol name",
+            "avatarUrl": null,
+            "isFollowing": true
+          }
+        ],
+        "nextCursor": "<cursor>"
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Likers fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:bob>",
+            "username": "bob",
+            "name": "bob name",
+            "avatarUrl": null,
+            "isFollowing": false
+          }
+        ],
+        "nextCursor": null
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`unlike post > a drifted count never goes below zero 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Unliked",
+    "data": {
+      "postId": "<post>",
+      "isLiked": false,
+      "likeCount": 0
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`unlike post > a drifted count never goes below zero 2`] = `
+{
+  "likeCount": 0,
+  "likedBy": [],
+  "notifications": [],
+  "pushes": []
+}
+`;
+
+exports[`unlike post > missing post is 404 1`] = `
+{
+  "status": 404,
+  "body": {
+    "success": false,
+    "message": "Post not found",
+    "data": null,
+    "errors": null,
+    "code": "POST_NOT_FOUND"
+  }
+}
+`;
+
+exports[`unlike post > unliking a post you don't like returns the current state 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Not liked",
+    "data": {
+      "postId": "<post>",
+      "isLiked": false,
+      "likeCount": 1
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`unlike post > unliking a post you don't like returns the current state 2`] = `
+{
+  "likeCount": 1,
+  "likedBy": [
+    "<user:carol>"
+  ],
+  "notifications": [],
+  "pushes": []
+}
+`;
+
+exports[`unlike post > unliking removes the like and lowers the count 1`] = `
+{
+  "status": 200,
+  "body": {
+    "success": true,
+    "message": "Unliked",
+    "data": {
+      "postId": "<post>",
+      "isLiked": false,
+      "likeCount": 0
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`unlike post > unliking removes the like and lowers the count 2`] = `
+{
+  "likeCount": 0,
+  "likedBy": [],
+  "notifications": [],
+  "pushes": []
+}
+`;

@@ -1,0 +1,820 @@
+exports[`avatar > no file is 400; a wrong file type is refused 1`] = `
+[
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Image file is required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  {
+    "status": 500
+  }
+]
+`;
+
+exports[`avatar > upload, replace and remove; the old image is deleted from storage 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Avatar updated successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": "https://cdn.test/instagram/avatars/fake-1.webp",
+            "publicId": "instagram/avatars/fake-1"
+          },
+          "avatarUrl": "https://cdn.test/instagram/avatars/fake-1.webp",
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Avatar updated successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": "https://cdn.test/instagram/avatars/fake-2.webp",
+            "publicId": "instagram/avatars/fake-2"
+          },
+          "avatarUrl": "https://cdn.test/instagram/avatars/fake-2.webp",
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Avatar removed successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "uploads": [
+      "instagram/avatars/fake-1",
+      "instagram/avatars/fake-2"
+    ],
+    "deletes": [
+      "instagram/avatars/fake-1",
+      "instagram/avatars/fake-2"
+    ]
+  }
+]
+`;
+
+exports[`links > add, edit and delete links 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Link added successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [
+            {
+              "_id": "<id:1>",
+              "url": "https://a.dev",
+              "title": "Site"
+            }
+          ],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Link added successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [
+            {
+              "_id": "<id:1>",
+              "url": "https://a.dev",
+              "title": "Site"
+            },
+            {
+              "_id": "<id:2>",
+              "url": "https://b.dev",
+              "title": ""
+            }
+          ],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Link updated successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [
+            {
+              "_id": "<id:1>",
+              "url": "https://changed.dev",
+              "title": ""
+            },
+            {
+              "_id": "<id:2>",
+              "url": "https://b.dev",
+              "title": ""
+            }
+          ],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Link deleted successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [
+            {
+              "_id": "<id:2>",
+              "url": "https://b.dev",
+              "title": ""
+            }
+          ],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`links > link errors and the five-link limit 1`] = `
+{
+  "noUrl": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "URL is required",
+      "data": null,
+      "errors": {
+        "url": [
+          "URL is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "blankUrl": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "URL is required",
+      "data": null,
+      "errors": {
+        "url": [
+          "URL is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "sixth": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "You can only add up to 5 links",
+      "data": null,
+      "errors": {
+        "links": [
+          "Maximum 5 links allowed"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "editEmpty": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "URL cannot be empty",
+      "data": null,
+      "errors": {
+        "url": [
+          "URL cannot be empty"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "editMissing": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Link not found",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "deleteMissing": {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "Link not found",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  }
+}
+`;
+
+exports[`profiles > own profile, someone's public profile, your own public profile, missing user 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Profile fetched successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 1
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Public profile fetched successfully",
+      "data": {
+        "user": {
+          "id": "<user:bob>",
+          "name": "bob name",
+          "username": "bob",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "",
+          "website": "",
+          "links": [],
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 1,
+          "followingCount": 0,
+          "isFollowing": true
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Public profile fetched successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [],
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 1,
+          "isFollowing": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Public profile fetched successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "alice name",
+          "username": "alice",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "hi there",
+          "website": "https://alice.dev",
+          "links": [],
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 1,
+          "isFollowing": false
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 404,
+    "body": {
+      "success": false,
+      "message": "User not found",
+      "data": null,
+      "errors": null,
+      "code": "USER_NOT_FOUND"
+    }
+  }
+]
+`;
+
+exports[`search > username prefix or name match, most followed first, never yourself 1`] = `
+{
+  "none": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": []
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "blank": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": []
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "sam": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": [
+          {
+            "id": "<user:sam_two>",
+            "username": "sam_two",
+            "name": "Samuel",
+            "avatarUrl": null,
+            "isFollowing": true
+          },
+          {
+            "id": "<user:sam_one>",
+            "username": "sam_one",
+            "name": "Sam",
+            "avatarUrl": null,
+            "isFollowing": false
+          },
+          {
+            "id": "<id:1>",
+            "username": "samantha_self_test",
+            "name": "samantha_self_test name",
+            "avatarUrl": null,
+            "isFollowing": false
+          },
+          {
+            "id": "<user:zed>",
+            "username": "zed",
+            "name": "Big Sam",
+            "avatarUrl": null,
+            "isFollowing": false
+          }
+        ]
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "regexChars": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": []
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  "self": {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Users fetched",
+      "data": {
+        "users": []
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+}
+`;
+
+exports[`update profile > every validation rule; nothing is saved when one fails 1`] = `
+{
+  "longName": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "name": [
+          "Name cannot exceed 50 characters"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "nameNotString": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "name": [
+          "Name cannot exceed 50 characters"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "blankUsername": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username is required"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "shortUsername": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username must be between 3 and 30 characters"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "badUsername": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username can only contain letters, numbers, periods, and underscores"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "takenUsername": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "username": [
+          "Username already in use"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "longBio": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "bio": [
+          "Bio cannot exceed 150 characters"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "badGender": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "gender": [
+          "Invalid gender option"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "many": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Validation failed",
+      "data": null,
+      "errors": {
+        "name": [
+          "Name cannot exceed 50 characters"
+        ],
+        "username": [
+          "Username must be between 3 and 30 characters"
+        ],
+        "bio": [
+          "Bio cannot exceed 150 characters"
+        ],
+        "gender": [
+          "Invalid gender option"
+        ]
+      },
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "saved": {
+    "success": true,
+    "message": "Profile fetched successfully",
+    "data": {
+      "user": {
+        "id": "<user:alice>",
+        "name": "alice name",
+        "username": "alice",
+        "email": "alice@test.dev",
+        "avatar": {
+          "url": null,
+          "publicId": null
+        },
+        "avatarUrl": null,
+        "bio": "hi there",
+        "website": "https://alice.dev",
+        "links": [],
+        "gender": "prefer_not_to_say",
+        "isVerified": true,
+        "postsCount": 0,
+        "followersCount": 0,
+        "followingCount": 0
+      }
+    },
+    "errors": null,
+    "code": null
+  }
+}
+`;
+
+exports[`update profile > updates fields with PATCH and PUT 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Profile updated successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "Alice A",
+          "username": "alice.new",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "new bio",
+          "website": "site.dev",
+          "links": [],
+          "gender": "female",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Profile updated successfully",
+      "data": {
+        "user": {
+          "id": "<user:alice>",
+          "name": "Alice A",
+          "username": "alice.new",
+          "email": "alice@test.dev",
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "new bio",
+          "website": "",
+          "links": [],
+          "gender": "female",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;

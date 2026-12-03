@@ -1,0 +1,133 @@
+exports[`e2e test API > creates users, with and without a post, and logs in with the returned password 1`] = `
+[
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "runId is required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Test user created",
+      "data": {
+        "user": {
+          "id": "<id:1>",
+          "username": "<e2e_run1_*>",
+          "email": "<e2e_run1_*@example.com>",
+          "password": "<password>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 201,
+    "body": {
+      "success": true,
+      "message": "Test user created",
+      "data": {
+        "user": {
+          "id": "<id:2>",
+          "username": "<e2e_run1_*>",
+          "email": "<e2e_run1_*@example.com>",
+          "password": "<password>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  200,
+  1,
+  1
+]
+`;
+
+exports[`e2e test API > deletes a run's users with their data, and stale runs 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Test run deleted",
+      "data": {
+        "deletedUsers": 2
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "runId is required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Stale test runs deleted",
+      "data": {
+        "deletedUsers": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  [
+    "e2e_old_dddddd",
+    "e2e_run2_cccccc",
+    "keeper"
+  ],
+  1,
+  0,
+  0
+]
+`;
+
+exports[`e2e test API > needs the token and an *_e2e database 1`] = `
+[
+  {
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "Invalid E2E token",
+      "data": null,
+      "errors": null,
+      "code": "FORBIDDEN"
+    }
+  },
+  {
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "Invalid E2E token",
+      "data": null,
+      "errors": null,
+      "code": "FORBIDDEN"
+    }
+  },
+  {
+    "status": 403,
+    "body": {
+      "success": false,
+      "message": "Test API only works on an E2E database",
+      "data": null,
+      "errors": null,
+      "code": "FORBIDDEN"
+    }
+  }
+]
+`;

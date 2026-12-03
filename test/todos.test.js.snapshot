@@ -1,0 +1,180 @@
+exports[`todos > create, update, list only mine newest first, delete twice 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Todo saved",
+      "data": {
+        "todo": {
+          "clientId": "t1",
+          "title": "Buy milk",
+          "description": "2 litres",
+          "completed": false,
+          "updatedAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Todo saved",
+      "data": {
+        "todo": {
+          "clientId": "t2",
+          "title": "Walk",
+          "description": "30 min",
+          "completed": true,
+          "updatedAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Todo saved",
+      "data": {
+        "todo": {
+          "clientId": "t1",
+          "title": "Buy milk",
+          "description": "3 litres",
+          "completed": true,
+          "updatedAt": "<date>"
+        }
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Todos fetched",
+      "data": {
+        "todos": [
+          {
+            "clientId": "t2",
+            "title": "Walk",
+            "description": "30 min",
+            "completed": true,
+            "updatedAt": "<date>"
+          },
+          {
+            "clientId": "t1",
+            "title": "Buy milk",
+            "description": "3 litres",
+            "completed": true,
+            "updatedAt": "<date>"
+          }
+        ]
+      },
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Todo deleted",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Todo deleted",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Todos fetched",
+      "data": {
+        "todos": [
+          {
+            "clientId": "t1",
+            "title": "Bob's",
+            "description": "not alice's",
+            "completed": false,
+            "updatedAt": "<date>"
+          }
+        ]
+      },
+      "errors": null,
+      "code": null
+    }
+  }
+]
+`;
+
+exports[`todos > validation 1`] = `
+{
+  "empty": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Title and description are required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "blankTitle": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Title and description are required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "noDescription": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Title and description are required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "numberTitle": {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Title and description are required",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  },
+  "tooLong": {
+    "status": 500,
+    "body": {
+      "success": false,
+      "message": "Internal server error",
+      "data": null,
+      "errors": null,
+      "code": "SERVER_ERROR"
+    }
+  }
+}
+`;
