@@ -16,6 +16,8 @@ import {
 
 const DUPLICATE_KEY_ERROR = 11000;
 const POST_FIELDS = "author commentCount commentsDisabled";
+// Zero-width spaces and joiners, which would make an empty-looking comment pass the required check
+const INVISIBLE_CHARACTERS = /[​-‍⁠﻿]/g;
 
 const fail = (res, status, message, code) =>
   res.status(status).json(new ApiResponse(false, message, null, null, code));
@@ -39,12 +41,36 @@ const sendCreatedComment = (res, status, message, { comment, post, author, viewe
     }),
   );
 
+const sendDeletedComment = (res, commentId, post, commentCount) =>
+  res.status(200).json(
+    new ApiResponse(true, "Comment deleted", {
+      commentId: commentId.toString(),
+      postId: post._id.toString(),
+      commentCount,
+    }),
+  );
+
+const findRetriedComment = (post, userId, clientRequestId) =>
+  Comment.findOne({ post: post._id, author: userId, clientRequestId });
+
 // Comments on a post, newest first
 export const getPostComments = async (req, res) => {
   try {
     const post = await findPost(req.params.postId);
     if (!post) {
       return fail(res, 404, "Post not found", ErrorCodes.POST_NOT_FOUND);
+    }
+
+    // Like Instagram, turning comments off hides them from everyone but the post author
+    if (post.commentsDisabled && !post.author._id.equals(req.user._id)) {
+      return res.status(200).json(
+        new ApiResponse(true, "Comments are turned off", {
+          comments: [],
+          nextCursor: null,
+          commentCount: post.commentCount,
+          commentsDisabled: true,
+        }),
+      );
     }
 
     const limit = Math.min(
@@ -94,19 +120,42 @@ export const getPostComments = async (req, res) => {
 
 export const createComment = async (req, res) => {
   try {
-    if (isCommentRateLimited(req.user._id)) {
-      return fail(res, 429, "Too many comments, try again later", ErrorCodes.RATE_LIMITED);
-    }
-
     const post = await findPost(req.params.postId);
     if (!post) {
       return fail(res, 404, "Post not found", ErrorCodes.POST_NOT_FOUND);
+    }
+
+    const clientRequestId =
+      typeof req.body?.clientRequestId === "string"
+        ? req.body.clientRequestId.trim().slice(0, COMMENT_LIMITS.CLIENT_REQUEST_ID_MAX_LENGTH) || null
+        : null;
+
+    // A retry after a lost response gets the comment that was already created,
+    // checked first so a rate limit or comments turned off since can't refuse it
+    if (clientRequestId) {
+      const existing = await findRetriedComment(post, req.user._id, clientRequestId);
+      if (existing) {
+        return sendCreatedComment(res, 200, "Comment already added", {
+          comment: existing,
+          post,
+          author: req.user,
+          viewerId: req.user._id,
+          commentCount: post.commentCount,
+        });
+      }
+    }
+
+    if (isCommentRateLimited(req.user._id)) {
+      return fail(res, 429, "Too many comments, try again later", ErrorCodes.RATE_LIMITED);
     }
     if (post.commentsDisabled) {
       return fail(res, 403, "Comments are disabled for this post", ErrorCodes.COMMENTS_DISABLED);
     }
 
-    const text = typeof req.body?.text === "string" ? req.body.text.trim() : "";
+    const text =
+      typeof req.body?.text === "string"
+        ? req.body.text.replace(INVISIBLE_CHARACTERS, "").trim()
+        : "";
     if (!text) {
       return fail(res, 400, "Comment text is required", ErrorCodes.COMMENT_REQUIRED);
     }
@@ -119,29 +168,6 @@ export const createComment = async (req, res) => {
       return fail(res, 400, "Too many mentions", ErrorCodes.TOO_MANY_MENTIONS);
     }
 
-    const clientRequestId =
-      typeof req.body?.clientRequestId === "string"
-        ? req.body.clientRequestId.trim().slice(0, COMMENT_LIMITS.CLIENT_REQUEST_ID_MAX_LENGTH) || null
-        : null;
-
-    // A retry after a lost response gets the comment that was already created
-    if (clientRequestId) {
-      const existing = await Comment.findOne({
-        post: post._id,
-        author: req.user._id,
-        clientRequestId,
-      });
-      if (existing) {
-        return sendCreatedComment(res, 200, "Comment already added", {
-          comment: existing,
-          post,
-          author: req.user,
-          viewerId: req.user._id,
-          commentCount: post.commentCount,
-        });
-      }
-    }
-
     let comment;
     try {
       comment = await Comment.create({
@@ -152,12 +178,9 @@ export const createComment = async (req, res) => {
         clientRequestId,
       });
     } catch (error) {
+      // Two identical requests raced; return the one that won
       if (error.code === DUPLICATE_KEY_ERROR && clientRequestId) {
-        const existing = await Comment.findOne({
-          post: post._id,
-          author: req.user._id,
-          clientRequestId,
-        });
+        const existing = await findRetriedComment(post, req.user._id, clientRequestId);
         if (existing) {
           return sendCreatedComment(res, 200, "Comment already added", {
             comment: existing,
@@ -208,8 +231,9 @@ export const deleteComment = async (req, res) => {
     }
 
     const comment = await Comment.findOne({ _id: commentId, post: post._id }).select("author");
+    // Already gone, e.g. a retry after a lost response: deleting is done, so report the current count
     if (!comment) {
-      return fail(res, 404, "Comment not found", ErrorCodes.COMMENT_NOT_FOUND);
+      return sendDeletedComment(res, commentId, post, post.commentCount);
     }
 
     const isCommentAuthor = comment.author.equals(req.user._id);
@@ -220,8 +244,9 @@ export const deleteComment = async (req, res) => {
 
     // Atomic delete avoids decrementing commentCount twice on racing requests
     const deleted = await Comment.findOneAndDelete({ _id: comment._id, post: post._id });
+    // A racing request deleted it first and already lowered the count
     if (!deleted) {
-      return fail(res, 404, "Comment not found", ErrorCodes.COMMENT_NOT_FOUND);
+      return sendDeletedComment(res, comment._id, post, post.commentCount);
     }
 
     // The guard keeps the count from going below zero if it ever drifted
@@ -235,13 +260,7 @@ export const deleteComment = async (req, res) => {
       console.error("Delete comment notification error:", error),
     );
 
-    return res.status(200).json(
-      new ApiResponse(true, "Comment deleted", {
-        commentId: comment._id.toString(),
-        postId: post._id.toString(),
-        commentCount: updated?.commentCount ?? 0,
-      }),
-    );
+    return sendDeletedComment(res, comment._id, post, updated?.commentCount ?? 0);
   } catch (error) {
     console.error("Delete comment error:", error);
     return fail(res, 500, "Failed to delete comment", ErrorCodes.SERVER_ERROR);
