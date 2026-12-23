@@ -206,6 +206,35 @@ describe("login and tokens", () => {
       L.response(anonymous),
     ]);
   });
+
+  test("a non-text device token is refused", async (t) => {
+    const L = createLabeler();
+    const alice = await createUser("alice");
+    const results = [];
+    for (const token of [123, "   ", { id: "x" }]) {
+      results.push(L.response(await api().post("/api/auth/me/device-token").set("Authorization", alice.auth).send({ token })));
+    }
+    t.assert.snapshot(results);
+  });
+
+  test("a phone moves to the account that registers it last, and logout releases it", async (t) => {
+    const L = createLabeler();
+    await createUser("alice");
+    const bob = await createUser("bob");
+    const login = await api().post("/api/auth/login").send({ identifier: "alice", password: TEST_PASSWORD });
+    const { accessToken, refreshToken } = login.body.data;
+    await api().post("/api/auth/me/device-token").set("Authorization", `Bearer ${accessToken}`).send({ token: "phone-1" });
+    const aliceRegistered = await userState(L, "alice@test.dev");
+
+    await api().post("/api/auth/me/device-token").set("Authorization", bob.auth).send({ token: "phone-1" });
+    const afterBob = [await userState(L, "alice@test.dev"), await userState(L, "bob@test.dev")];
+
+    await api().post("/api/auth/me/device-token").set("Authorization", `Bearer ${accessToken}`).send({ token: "phone-2" });
+    await api().post("/api/auth/logout").send({ refreshToken });
+    const afterLogout = await userState(L, "alice@test.dev");
+
+    t.assert.snapshot({ aliceRegistered, afterBob, afterLogout });
+  });
 });
 
 describe("forgot and reset password", () => {

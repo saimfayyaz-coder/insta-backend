@@ -52,6 +52,14 @@ export const decrementPostsCount = (userId) =>
 // The phone to push to, or null
 export const findDeviceToken = async (userId) => (await User.findById(userId))?.deviceToken ?? null;
 
+// A phone belongs to one account at a time
+export const releaseDeviceToken = (token, exceptUserId) =>
+  User.updateMany({ deviceToken: token, _id: { $ne: exceptUserId } }, { deviceToken: null });
+
+// Matches the token too, so one registered meanwhile is kept
+export const clearDeviceToken = (userId, token) =>
+  User.updateOne({ _id: userId, deviceToken: token }, { deviceToken: null });
+
 // ─── Profiles ───────────────────────────────────────────────────────────────
 
 export const findById = (userId) => User.findById(userId);
@@ -96,4 +104,5 @@ export const findByEmailWithOtp = (email) => User.findOne({ email }).select("+ot
 // Including the stored refresh token (which is never loaded otherwise)
 export const findByIdWithRefreshToken = (userId) => User.findById(userId).select("+refreshToken");
 
-export const clearRefreshToken = (userId) => User.findByIdAndUpdate(userId, { refreshToken: null });
+export const clearSessionTokens = (userId) =>
+  User.findByIdAndUpdate(userId, { refreshToken: null, deviceToken: null });

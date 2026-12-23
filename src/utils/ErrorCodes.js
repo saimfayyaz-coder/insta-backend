@@ -17,6 +17,7 @@ export const ErrorCodes = {
   USER_NOT_FOUND:         'USER_NOT_FOUND',          // User deleted mid-session
   VALIDATION_FAILED:      'VALIDATION_FAILED',       // Request body invalid
   DEVICE_TOKEN_REQUIRED:  'DEVICE_TOKEN_REQUIRED',   // Push token missing
+  DEVICE_TOKEN_NOT_FOUND: 'DEVICE_TOKEN_NOT_FOUND',  // No phone registered for push
 
   // ─── Auth Tokens ──────────────────────────────────────────────────────────
   TOKEN_REQUIRED:          'TOKEN_REQUIRED',          // No Authorization header

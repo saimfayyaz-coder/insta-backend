@@ -129,6 +129,7 @@ const userSchema = new mongoose.Schema(
     deviceToken: {
       type: String,
       default: null,
+      index: true,
     },
   },
   {

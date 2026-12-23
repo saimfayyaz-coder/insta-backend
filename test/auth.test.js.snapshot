@@ -325,6 +325,84 @@ exports[`forgot and reset password > reset-password errors 1`] = `
 }
 `;
 
+exports[`login and tokens > a non-text device token is refused 1`] = `
+[
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Device token is required",
+      "data": null,
+      "errors": null,
+      "code": "DEVICE_TOKEN_REQUIRED"
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Device token is required",
+      "data": null,
+      "errors": null,
+      "code": "DEVICE_TOKEN_REQUIRED"
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Device token is required",
+      "data": null,
+      "errors": null,
+      "code": "DEVICE_TOKEN_REQUIRED"
+    }
+  }
+]
+`;
+
+exports[`login and tokens > a phone moves to the account that registers it last, and logout releases it 1`] = `
+{
+  "aliceRegistered": {
+    "username": "alice",
+    "name": "alice name",
+    "isVerified": true,
+    "hasPassword": true,
+    "otpPending": false,
+    "hasRefreshToken": true,
+    "deviceToken": "phone-1"
+  },
+  "afterBob": [
+    {
+      "username": "alice",
+      "name": "alice name",
+      "isVerified": true,
+      "hasPassword": true,
+      "otpPending": false,
+      "hasRefreshToken": true,
+      "deviceToken": null
+    },
+    {
+      "username": "bob",
+      "name": "bob name",
+      "isVerified": true,
+      "hasPassword": true,
+      "otpPending": false,
+      "hasRefreshToken": false,
+      "deviceToken": "phone-1"
+    }
+  ],
+  "afterLogout": {
+    "username": "alice",
+    "name": "alice name",
+    "isVerified": true,
+    "hasPassword": true,
+    "otpPending": false,
+    "hasRefreshToken": false,
+    "deviceToken": null
+  }
+}
+`;
+
 exports[`login and tokens > current user and device token 1`] = `
 [
   {
@@ -338,7 +416,19 @@ exports[`login and tokens > current user and device token 1`] = `
           "name": "alice name",
           "username": "alice",
           "email": "alice@test.dev",
-          "isVerified": true
+          "avatar": {
+            "url": null,
+            "publicId": null
+          },
+          "avatarUrl": null,
+          "bio": "",
+          "website": "",
+          "links": [],
+          "gender": "prefer_not_to_say",
+          "isVerified": true,
+          "postsCount": 0,
+          "followersCount": 0,
+          "followingCount": 0
         }
       },
       "errors": null,

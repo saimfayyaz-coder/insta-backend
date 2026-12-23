@@ -3,6 +3,7 @@
 // The rules live in three services: signup.service (account creation and codes),
 // session.service (login, tokens, device) and password.service (forgot and reset).
 import { handle, ok } from "../../core/http.js";
+import { formatUserResponse } from "../../utils/userFormatter.js";
 import { readLogin, readResetPassword, readSignup, readUsernameToCheck } from "./auth.validation.js";
 import * as signupService from "./signup.service.js";
 import * as sessionService from "./session.service.js";
@@ -59,7 +60,7 @@ export const logout = handle("Logout failed", async (req, res) => {
 
 // GET /me
 export const getCurrentUser = handle(SERVER_ERROR, async (req, res) =>
-  ok(res, 200, "Current user fetched successfully", { user: sessionService.formatAccount(req.user) }),
+  ok(res, 200, "Current user fetched successfully", { user: formatUserResponse(req.user) }),
 );
 
 // POST /me/device-token

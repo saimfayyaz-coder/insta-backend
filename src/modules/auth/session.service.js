@@ -81,12 +81,12 @@ export const refreshAccessToken = async (body) => {
   }
 };
 
-// Forgets the refresh token so it can't be used again; a bad or expired one is simply ignored
+// A bad or expired refresh token is ignored
 export const logout = async (refreshToken) => {
   if (!refreshToken) return;
   try {
     const decoded = jwt.verify(refreshToken, process.env.REFRESH_TOKEN_SECRET);
-    await userRepo.clearRefreshToken(decoded.userId);
+    await userRepo.clearSessionTokens(decoded.userId);
   } catch {
     // Continue even if the token already expired
   }
@@ -94,13 +94,14 @@ export const logout = async (refreshToken) => {
 
 // The phone that receives this user's push notifications
 export const registerDeviceToken = async (userId, token) => {
-  if (!token) {
+  if (typeof token !== "string" || !token.trim()) {
     throw new AppError(400, "Device token is required", ErrorCodes.DEVICE_TOKEN_REQUIRED);
   }
 
   const user = await userRepo.findById(userId);
   if (!user) throw new AppError(404, "User not found", ErrorCodes.USER_NOT_FOUND);
 
+  await userRepo.releaseDeviceToken(token, userId);
   user.deviceToken = token;
   await userRepo.save(user);
 };
