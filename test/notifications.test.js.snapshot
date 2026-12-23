@@ -1,41 +1,92 @@
-exports[`notifications > lists only mine, newest first, with the sender's name 1`] = `
+exports[`notifications > a phone Firebase no longer knows is forgotten; other push errors keep it 1`] = `
+{
+  "unregistered": {
+    "status": 400,
+    "deviceToken": null
+  },
+  "invalid": {
+    "status": 400,
+    "deviceToken": null
+  },
+  "serverBusy": {
+    "status": 400,
+    "deviceToken": "alice-phone"
+  }
+}
+`;
+
+exports[`notifications > an unlike or unfollow marks its notification read 1`] = `
+{
+  "before": 3,
+  "after": 1
+}
+`;
+
+exports[`notifications > lists my live likes, comments and follows; hides undone, deleted and other types 1`] = `
 {
   "status": 200,
   "body": {
     "success": true,
     "message": "Notifications fetched successfully",
-    "data": [
-      {
-        "_id": "<notification:newer>",
-        "recipient": "<user:alice>",
-        "sender": null,
-        "type": "system",
-        "title": "New like",
-        "body": "welcome",
-        "isRead": false,
-        "createdAt": "<date>",
-        "updatedAt": "<date>",
-        "__v": 0
-      },
-      {
-        "_id": "<notification:older>",
-        "recipient": "<user:alice>",
-        "sender": {
-          "_id": "<user:bob>",
-          "name": "bob name"
+    "data": {
+      "notifications": [
+        {
+          "id": "<notification:2>",
+          "type": "user_follow",
+          "isRead": false,
+          "createdAt": "<date>",
+          "sender": {
+            "id": "<user:dave>",
+            "username": "dave",
+            "name": "dave name",
+            "avatarUrl": null,
+            "isFollowing": true
+          },
+          "post": null,
+          "comment": null
         },
-        "type": "post_like",
-        "title": "New like",
-        "body": "bob liked your post",
-        "data": {
-          "postId": "p1"
+        {
+          "id": "<notification:1>",
+          "type": "post_comment",
+          "isRead": false,
+          "createdAt": "<date>",
+          "sender": {
+            "id": "<user:carol>",
+            "username": "carol",
+            "name": "carol name",
+            "avatarUrl": null,
+            "isFollowing": false
+          },
+          "post": {
+            "id": "<post:alice>",
+            "thumbUrl": "https://cdn.test/thumb-1.webp"
+          },
+          "comment": {
+            "id": "<comment:nice>",
+            "text": "nice shot"
+          }
         },
-        "isRead": false,
-        "createdAt": "<date>",
-        "updatedAt": "<date>",
-        "__v": 0
-      }
-    ],
+        {
+          "id": "<notification:0>",
+          "type": "post_like",
+          "isRead": false,
+          "createdAt": "<date>",
+          "sender": {
+            "id": "<user:bob>",
+            "username": "bob",
+            "name": "bob name",
+            "avatarUrl": null,
+            "isFollowing": false
+          },
+          "post": {
+            "id": "<post:alice>",
+            "thumbUrl": "https://cdn.test/thumb-1.webp"
+          },
+          "comment": null
+        }
+      ],
+      "nextCursor": null
+    },
     "errors": null,
     "code": null
   }
@@ -130,6 +181,39 @@ exports[`notifications > mark one read: mine, someone else's, missing, malformed
 ]
 `;
 
+exports[`notifications > pages newest first, reading past hidden rows to fill a page 1`] = `
+[
+  {
+    "ids": [
+      "<notification:2>",
+      "<notification:1>",
+      "<notification:0>"
+    ],
+    "hasMore": false
+  },
+  {
+    "ids": [],
+    "hasMore": true
+  },
+  {
+    "ids": [
+      "<notification:2>"
+    ],
+    "hasMore": true
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "Invalid cursor",
+      "data": null,
+      "errors": null,
+      "code": "VALIDATION_FAILED"
+    }
+  }
+]
+`;
+
 exports[`notifications > routes need a login 1`] = `
 {
   "status": 401,
@@ -143,35 +227,85 @@ exports[`notifications > routes need a login 1`] = `
 }
 `;
 
-exports[`notifications > test push endpoint needs no login and saves a notification 1`] = `
+exports[`notifications > test push needs a login, goes to the caller's own phone and saves nothing 1`] = `
 [
+  {
+    "status": 401,
+    "body": {
+      "success": false,
+      "message": "Access token is required",
+      "data": null,
+      "errors": null,
+      "code": "TOKEN_REQUIRED"
+    }
+  },
+  {
+    "status": 400,
+    "body": {
+      "success": false,
+      "message": "No phone is registered for push notifications",
+      "data": null,
+      "errors": null,
+      "code": "DEVICE_TOKEN_NOT_FOUND"
+    }
+  },
   {
     "status": 200,
     "body": {
       "success": true,
       "message": "Test notification sent successfully",
+      "data": null,
+      "errors": null,
+      "code": null
+    }
+  },
+  [
+    {
+      "token": "alice-phone",
+      "notification": {
+        "title": "Test notification",
+        "body": "Push notifications are working"
+      },
       "data": {
-        "recipient": "<id:1>",
-        "sender": "<id:2>",
-        "type": "FRIEND_REQUEST",
-        "title": "New Friend Request",
-        "body": "Saim Fayyaz sent you a friend request",
-        "data": {
-          "type": "FRIEND_REQUEST",
-          "requestId": "mock-request-001",
-          "senderId": "<id:2>"
-        },
-        "isRead": false,
-        "_id": "<id:3>",
-        "createdAt": "<date>",
-        "updatedAt": "<date>",
-        "__v": 0
+        "type": "test"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "general"
+        }
+      }
+    }
+  ],
+  3
+]
+`;
+
+exports[`notifications > unread count covers only my listed types 1`] = `
+[
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Unread notifications counted",
+      "data": {
+        "count": 6
       },
       "errors": null,
       "code": null
     }
   },
-  0,
-  4
+  {
+    "status": 200,
+    "body": {
+      "success": true,
+      "message": "Unread notifications counted",
+      "data": {
+        "count": 0
+      },
+      "errors": null,
+      "code": null
+    }
+  }
 ]
 `;

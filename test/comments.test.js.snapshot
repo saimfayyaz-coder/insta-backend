@@ -72,7 +72,9 @@ exports[`add comment > a retry with the same clientRequestId returns the first c
       "data": {
         "type": "post_comment",
         "postId": "<post>",
-        "commentId": "<id:1>"
+        "commentId": "<id:1>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
       }
     }
   ],
@@ -86,7 +88,16 @@ exports[`add comment > a retry with the same clientRequestId returns the first c
       "data": {
         "type": "post_comment",
         "postId": "<post>",
-        "commentId": "<id:1>"
+        "commentId": "<id:1>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "comments",
+          "tag": "comment:<id:1>"
+        }
       }
     }
   ]
@@ -144,7 +155,9 @@ exports[`add comment > adds a comment, counts it and notifies the post owner 2`]
       "data": {
         "type": "post_comment",
         "postId": "<post>",
-        "commentId": "<id:1>"
+        "commentId": "<id:1>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
       }
     }
   ],
@@ -158,7 +171,16 @@ exports[`add comment > adds a comment, counts it and notifies the post owner 2`]
       "data": {
         "type": "post_comment",
         "postId": "<post>",
-        "commentId": "<id:1>"
+        "commentId": "<id:1>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "comments",
+          "tag": "comment:<id:1>"
+        }
       }
     }
   ]
@@ -304,7 +326,9 @@ exports[`add comment > long comments are shortened in the notification 1`] = `
       "data": {
         "type": "post_comment",
         "postId": "<post>",
-        "commentId": "<id:1>"
+        "commentId": "<id:1>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
       }
     }
   ],
@@ -318,7 +342,16 @@ exports[`add comment > long comments are shortened in the notification 1`] = `
       "data": {
         "type": "post_comment",
         "postId": "<post>",
-        "commentId": "<id:1>"
+        "commentId": "<id:1>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "comments",
+          "tag": "comment:<id:1>"
+        }
       }
     }
   ]
@@ -497,7 +530,16 @@ exports[`delete comment > the commenter deletes it; the count drops and the noti
       "data": {
         "type": "post_comment",
         "postId": "<post>",
-        "commentId": "<comment:bob>"
+        "commentId": "<comment:bob>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "comments",
+          "tag": "comment:<comment:bob>"
+        }
       }
     }
   ]

@@ -3,11 +3,13 @@ import AppError from "../../core/AppError.js";
 import { parsePage, toPage } from "../../core/pagination.js";
 import { createRateLimiter } from "../../core/rateLimit.js";
 import { ErrorCodes } from "../../utils/ErrorCodes.js";
-import { LIKE_LIMITS, NOTIFICATION_TYPES } from "../../utils/likeLimits.js";
+import { LIKE_LIMITS } from "../../utils/likeLimits.js";
+import { NOTIFICATION_LIMITS, NOTIFICATION_TYPES } from "../../utils/notificationTypes.js";
 import { visibleLikeCount } from "../../utils/postFormatter.js";
 import { formatUserSummary } from "../../utils/userFormatter.js";
 import { getFollowedIds } from "../follows/follow.service.js";
-import { createAndSendNotification } from "../notifications/notification.service.js";
+import { createAndSendNotification, markReadFromSender } from "../notifications/notification.service.js";
+import { postLiked } from "../notifications/notificationMessages.js";
 import * as likeRepo from "./like.repository.js";
 import * as postRepo from "../posts/post.repository.js";
 import * as notificationRepo from "../notifications/notification.repository.js";
@@ -55,17 +57,14 @@ const notifyPostLiked = async ({ post, liker }) => {
     sender: liker._id,
     type: NOTIFICATION_TYPES.POST_LIKE,
     postId: post._id,
-    since: new Date(Date.now() - LIKE_LIMITS.NOTIFICATION_DEDUPE_MS),
+    since: new Date(Date.now() - NOTIFICATION_LIMITS.LIKE_DEDUPE_MS),
   });
   if (alreadyNotified) return;
 
   await createAndSendNotification({
     recipient: post.author._id,
     sender: liker._id,
-    type: NOTIFICATION_TYPES.POST_LIKE,
-    title: "New like",
-    body: `${liker.username} liked your post`,
-    data: { type: NOTIFICATION_TYPES.POST_LIKE, postId: post._id.toString() },
+    ...postLiked({ post, liker }),
   });
 };
 
@@ -100,6 +99,12 @@ export const unlikePost = async (viewer, postId) => {
   }
 
   const updated = await postRepo.decrementLikeCount(post._id);
+  await markReadFromSender({
+    recipient: post.author._id,
+    sender: viewer._id,
+    type: NOTIFICATION_TYPES.POST_LIKE,
+    postId: post._id,
+  });
   return likeState("Unliked", { post, updated, viewerId: viewer._id, isLiked: false });
 };
 

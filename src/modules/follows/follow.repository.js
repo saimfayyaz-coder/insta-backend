@@ -40,6 +40,13 @@ export const findFollowedIds = async (viewerId, userIds) => {
   return new Set(follows.map((follow) => follow.following.toString()));
 };
 
+// Ids (as strings) of the given users that follow this user, in one query
+export const findFollowerIds = async (userId, candidateIds) => {
+  if (candidateIds.length === 0) return new Set();
+  const follows = await Follow.find({ following: userId, follower: { $in: candidateIds } }).select("follower");
+  return new Set(follows.map((follow) => follow.follower.toString()));
+};
+
 export const exists = async (followerId, followingId) =>
   Boolean(await Follow.exists({ follower: followerId, following: followingId }));
 

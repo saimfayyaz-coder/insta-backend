@@ -98,7 +98,9 @@ exports[`like post > like, unlike, like sends only one notification 2`] = `
       "body": "bob liked your post",
       "data": {
         "type": "post_like",
-        "postId": "<post>"
+        "postId": "<post>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
       }
     }
   ],
@@ -111,7 +113,16 @@ exports[`like post > like, unlike, like sends only one notification 2`] = `
       },
       "data": {
         "type": "post_like",
-        "postId": "<post>"
+        "postId": "<post>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "likes",
+          "tag": "like:<post>"
+        }
       }
     }
   ]
@@ -150,7 +161,9 @@ exports[`like post > liking again returns the current state without a second lik
       "body": "bob liked your post",
       "data": {
         "type": "post_like",
-        "postId": "<post>"
+        "postId": "<post>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
       }
     }
   ],
@@ -163,7 +176,16 @@ exports[`like post > liking again returns the current state without a second lik
       },
       "data": {
         "type": "post_like",
-        "postId": "<post>"
+        "postId": "<post>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "likes",
+          "tag": "like:<post>"
+        }
       }
     }
   ]
@@ -202,7 +224,9 @@ exports[`like post > liking someone else's post saves the like, counts it and no
       "body": "bob liked your post",
       "data": {
         "type": "post_like",
-        "postId": "<post>"
+        "postId": "<post>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
       }
     }
   ],
@@ -215,7 +239,16 @@ exports[`like post > liking someone else's post saves the like, counts it and no
       },
       "data": {
         "type": "post_like",
-        "postId": "<post>"
+        "postId": "<post>",
+        "senderId": "<user:bob>",
+        "senderUsername": "bob"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "likes",
+          "tag": "like:<post>"
+        }
       }
     }
   ]

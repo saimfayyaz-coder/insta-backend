@@ -37,6 +37,15 @@ export const findLikedPostIds = async (viewerId, postIds) => {
   return new Set(likes.map((like) => like.post.toString()));
 };
 
+// "postId:userId" keys of the given likes that still exist, in one query
+export const findExistingLikeKeys = async (pairs) => {
+  if (pairs.length === 0) return new Set();
+  const likes = await PostLike.find({ $or: pairs.map(({ postId, userId }) => ({ post: postId, user: userId })) }).select(
+    "post user",
+  );
+  return new Set(likes.map((like) => `${like.post}:${like.user}`));
+};
+
 export const exists = async (viewerId, postId) =>
   Boolean(await PostLike.exists({ user: viewerId, post: postId }));
 

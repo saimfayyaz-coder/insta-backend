@@ -3,9 +3,13 @@ import AppError from "../../core/AppError.js";
 import { parsePage, toPage } from "../../core/pagination.js";
 import { ErrorCodes } from "../../utils/ErrorCodes.js";
 import { FOLLOW_LIMITS } from "../../utils/followLimits.js";
+import { NOTIFICATION_LIMITS, NOTIFICATION_TYPES } from "../../utils/notificationTypes.js";
 import { formatUserSummary } from "../../utils/userFormatter.js";
+import { createAndSendNotification, markReadFromSender } from "../notifications/notification.service.js";
+import { userFollowed } from "../notifications/notificationMessages.js";
 import * as followRepo from "./follow.repository.js";
 import * as userRepo from "../users/user.repository.js";
+import * as notificationRepo from "../notifications/notification.repository.js";
 
 const userNotFound = () => new AppError(404, "User not found", ErrorCodes.USER_NOT_FOUND);
 
@@ -17,6 +21,23 @@ const followState = (message, target, isFollowing) => ({
     followersCount: target.followersCount || 0,
   },
 });
+
+// The notification is kept after an unfollow, so re-following inside the window sends no second push
+const notifyFollowed = async ({ target, follower }) => {
+  const alreadyNotified = await notificationRepo.existsFromSenderSince({
+    recipient: target._id,
+    sender: follower._id,
+    type: NOTIFICATION_TYPES.USER_FOLLOW,
+    since: new Date(Date.now() - NOTIFICATION_LIMITS.FOLLOW_DEDUPE_MS),
+  });
+  if (alreadyNotified) return;
+
+  await createAndSendNotification({
+    recipient: target._id,
+    sender: follower._id,
+    ...userFollowed({ follower }),
+  });
+};
 
 // ─── Used by the follow routes ──────────────────────────────────────────────
 
@@ -35,6 +56,11 @@ export const followUser = async (viewer, userId) => {
   const updated = await userRepo.incrementFollowersCount(target._id);
   await userRepo.incrementFollowingCount(viewer._id);
 
+  // Not awaited: a failed push must not fail the follow
+  notifyFollowed({ target, follower: viewer }).catch((error) =>
+    console.error("Follow notification error:", error),
+  );
+
   return followState("Followed", updated || target, true);
 };
 
@@ -48,6 +74,7 @@ export const unfollowUser = async (viewer, userId) => {
 
   const updated = await userRepo.decrementFollowersCount(target._id);
   await userRepo.decrementFollowingCount(viewer._id);
+  await markReadFromSender({ recipient: target._id, sender: viewer._id, type: NOTIFICATION_TYPES.USER_FOLLOW });
 
   return followState("Unfollowed", updated || target, false);
 };

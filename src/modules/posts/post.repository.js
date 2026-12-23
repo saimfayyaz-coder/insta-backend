@@ -90,6 +90,13 @@ export const findWithAuthor = (postId) =>
 
 export const findById = (postId) => (mongoose.isValidObjectId(postId) ? Post.findById(postId) : null);
 
+// Cover thumbnail of each given post that still exists, by post id
+export const findCoverThumbs = async (postIds) => {
+  if (postIds.length === 0) return new Map();
+  const posts = await Post.find({ _id: { $in: postIds } }).select("media.thumbUrl");
+  return new Map(posts.map((post) => [post._id.toString(), post.media[0]?.thumbUrl ?? null]));
+};
+
 // One page of a user's posts, newest first; fetches limit + 1 so the caller can tell whether another page exists
 export const findAuthorPage = (authorId, cursor, limit) =>
   newestFirst(Post.find({ author: authorId, ...(cursor && afterCursor(cursor)) }), limit);

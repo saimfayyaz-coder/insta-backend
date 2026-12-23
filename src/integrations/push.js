@@ -12,10 +12,17 @@ if (!getApps().length) {
   });
 }
 
-// FCM only accepts string values in data
-export const sendPush = ({ token, title, body, data = {} }) =>
+// FCM data values must be strings; high priority lets Android show it at once, even in Doze
+export const sendPush = ({ token, title, body, data = {}, android = {} }) =>
   getMessaging().send({
     token,
     notification: { title, body },
     data: Object.fromEntries(Object.entries(data).map(([key, value]) => [key, String(value)])),
+    android: {
+      priority: "high",
+      notification: {
+        ...(android.channelId && { channelId: android.channelId }),
+        ...(android.tag && { tag: android.tag }),
+      },
+    },
   });

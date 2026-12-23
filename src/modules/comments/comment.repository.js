@@ -32,6 +32,13 @@ export const findAuthorOnPost = (commentId, postId) =>
   Comment.findOne({ _id: commentId, post: postId }).select("author");
 
 // Atomic, so two racing deletes can't both succeed; returns null for the one that lost
+// Text of each given comment that still exists, by comment id
+export const findTexts = async (commentIds) => {
+  if (commentIds.length === 0) return new Map();
+  const comments = await Comment.find({ _id: { $in: commentIds } }).select("text");
+  return new Map(comments.map((comment) => [comment._id.toString(), comment.text]));
+};
+
 export const removeOnPost = (commentId, postId) => Comment.findOneAndDelete({ _id: commentId, post: postId });
 
 export const removeAllForPost = (postId) => Comment.deleteMany({ post: postId });

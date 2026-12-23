@@ -4,9 +4,11 @@ import AppError from "../../core/AppError.js";
 import { parsePage, toPage } from "../../core/pagination.js";
 import { createRateLimiter } from "../../core/rateLimit.js";
 import { ErrorCodes } from "../../utils/ErrorCodes.js";
-import { COMMENT_LIMITS, COMMENT_NOTIFICATION_TYPES } from "../../utils/commentLimits.js";
+import { COMMENT_LIMITS } from "../../utils/commentLimits.js";
+import { NOTIFICATION_TYPES } from "../../utils/notificationTypes.js";
 import { formatCommentResponse } from "../../utils/commentFormatter.js";
 import { createAndSendNotification } from "../notifications/notification.service.js";
+import { postCommented } from "../notifications/notificationMessages.js";
 import { readClientRequestId, readCommentText } from "./comment.validation.js";
 import * as commentRepo from "./comment.repository.js";
 import * as postRepo from "../posts/post.repository.js";
@@ -48,11 +50,6 @@ const deletedComment = (commentId, post, commentCount) => ({
   commentCount,
 });
 
-const formatPreview = (text) =>
-  text.length > COMMENT_LIMITS.NOTIFICATION_PREVIEW_LENGTH
-    ? `${text.slice(0, COMMENT_LIMITS.NOTIFICATION_PREVIEW_LENGTH - 1).trimEnd()}…`
-    : text;
-
 // Tells the post author about a new comment
 const notifyPostCommented = async ({ post, comment, commenter }) => {
   if (post.author._id.equals(commenter._id)) return;
@@ -60,14 +57,7 @@ const notifyPostCommented = async ({ post, comment, commenter }) => {
   await createAndSendNotification({
     recipient: post.author._id,
     sender: commenter._id,
-    type: COMMENT_NOTIFICATION_TYPES.POST_COMMENT,
-    title: "New comment",
-    body: `${commenter.username} commented: "${formatPreview(comment.text)}"`,
-    data: {
-      type: COMMENT_NOTIFICATION_TYPES.POST_COMMENT,
-      postId: post._id.toString(),
-      commentId: comment._id.toString(),
-    },
+    ...postCommented({ post, comment, commenter }),
   });
 };
 
@@ -176,7 +166,7 @@ export const deleteComment = async (viewerId, postId, commentId) => {
   const updated = await postRepo.decrementCommentCount(post._id);
 
   notificationRepo
-    .removeAllForComment(COMMENT_NOTIFICATION_TYPES.POST_COMMENT, comment._id)
+    .removeAllForComment(NOTIFICATION_TYPES.POST_COMMENT, comment._id)
     .catch((error) => console.error("Delete comment notification error:", error));
 
   return deletedComment(comment._id, post, updated?.commentCount ?? 0);
@@ -187,5 +177,5 @@ export const deleteComment = async (viewerId, postId, commentId) => {
 // Removes the comments and comment notifications of a deleted post
 export const deleteCommentsForPost = async (postId) => {
   await commentRepo.removeAllForPost(postId);
-  await notificationRepo.removeAllForPost(COMMENT_NOTIFICATION_TYPES.POST_COMMENT, postId);
+  await notificationRepo.removeAllForPost(NOTIFICATION_TYPES.POST_COMMENT, postId);
 };

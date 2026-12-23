@@ -1,3 +1,74 @@
+exports[`follow and unfollow > a new follower is notified once per hour, and the notification stays after an unfollow 1`] = `
+{
+  "pushes": [
+    {
+      "token": "bob-phone",
+      "notification": {
+        "title": "New follower",
+        "body": "alice started following you"
+      },
+      "data": {
+        "type": "user_follow",
+        "senderId": "<user:alice>",
+        "senderUsername": "alice"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "follows",
+          "tag": "follow:<user:alice>"
+        }
+      }
+    },
+    {
+      "token": "bob-phone",
+      "notification": {
+        "title": "New follower",
+        "body": "carol started following you"
+      },
+      "data": {
+        "type": "user_follow",
+        "senderId": "<user:carol>",
+        "senderUsername": "carol"
+      },
+      "android": {
+        "priority": "high",
+        "notification": {
+          "channelId": "follows",
+          "tag": "follow:<user:carol>"
+        }
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "recipient": "<user:bob>",
+      "sender": "<user:alice>",
+      "type": "user_follow",
+      "title": "New follower",
+      "body": "alice started following you",
+      "data": {
+        "type": "user_follow",
+        "senderId": "<user:alice>",
+        "senderUsername": "alice"
+      }
+    },
+    {
+      "recipient": "<user:bob>",
+      "sender": "<user:carol>",
+      "type": "user_follow",
+      "title": "New follower",
+      "body": "carol started following you",
+      "data": {
+        "type": "user_follow",
+        "senderId": "<user:carol>",
+        "senderUsername": "carol"
+      }
+    }
+  ]
+}
+`;
+
 exports[`follow and unfollow > drifted counts never go below zero 1`] = `
 [
   {

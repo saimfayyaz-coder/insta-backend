@@ -1,11 +1,12 @@
 // POST, DELETE /api/users/:userId/follow and GET /api/users/:userId/followers, /following
 import { describe, test } from "node:test";
 
-import { api } from "./setup/harness.js";
+import { api, calls } from "./setup/harness.js";
 import { createLabeler } from "./helpers/snapshot.js";
-import { createUser, follow, minutesAgo, randomId } from "./helpers/factory.js";
+import { createUser, follow, minutesAgo, randomId, settle } from "./helpers/factory.js";
 import User from "../src/models/User.js";
 import Follow from "../src/models/Follow.js";
+import Notification from "../src/models/Notification.js";
 
 const setup = async () => {
   const L = createLabeler();
@@ -28,6 +29,35 @@ const counts = async (L) => {
 };
 
 describe("follow and unfollow", () => {
+  test("a new follower is notified once per hour, and the notification stays after an unfollow", async (t) => {
+    const ctx = await setup();
+    await User.updateOne({ _id: ctx.bob.user._id }, { deviceToken: "bob-phone" });
+    const path = `/api/users/${ctx.bob.user._id}/follow`;
+
+    await api().post(path).set("Authorization", ctx.alice.auth);
+    await settle();
+    await api().delete(path).set("Authorization", ctx.alice.auth);
+    await api().post(path).set("Authorization", ctx.alice.auth);
+    await settle();
+    await api().post(path).set("Authorization", ctx.carol.auth);
+    await settle();
+
+    const notifications = await Notification.find().sort({ createdAt: 1 }).lean();
+    t.assert.snapshot(
+      ctx.L.normalize({
+        pushes: calls.pushes,
+        notifications: notifications.map(({ recipient, sender, type, title, body, data }) => ({
+          recipient,
+          sender,
+          type,
+          title,
+          body,
+          data,
+        })),
+      }),
+    );
+  });
+
   test("follow, follow again, unfollow, unfollow again", async (t) => {
     const ctx = await setup();
     const path = `/api/users/${ctx.bob.user._id}/follow`;
